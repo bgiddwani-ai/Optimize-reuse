@@ -34,6 +34,8 @@ def main():
         urllib.request.urlretrieve(url, part)
         part.replace(archive)
     archive_hash = hashlib.sha256(archive.read_bytes()).hexdigest()
+    if archive_hash != "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23":
+        raise ValueError("LibriSpeech test-clean archive SHA256 does not match the qualified dataset")
     rng = np.random.default_rng(20261210)
     selected, rows = set(), []
     with tarfile.open(archive, "r:gz") as tf:

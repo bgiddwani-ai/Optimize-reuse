@@ -1,0 +1,96 @@
+{
+  "model_revision": "31f82f2efad1095034492f236e8dac9239ba713b",
+  "precision_permission": "bf16",
+  "scope": "TensorRT encoder/decoders; native Mamba CUDA; FP32 STFT/iSTFT",
+  "tensorrt": "10.9.0.34",
+  "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+  "cuda": "12.8",
+  "gpu": "NVIDIA L4",
+  "capability": [
+    8,
+    9
+  ],
+  "encoder_profiles": [
+    [
+      [
+        1,
+        161,
+        101
+      ],
+      [
+        1,
+        321,
+        401
+      ],
+      [
+        1,
+        961,
+        2014
+      ]
+    ],
+    [
+      [
+        1,
+        161,
+        101
+      ],
+      [
+        4,
+        321,
+        1001
+      ],
+      [
+        8,
+        321,
+        1004
+      ]
+    ]
+  ],
+  "decoder_profiles": [
+    [
+      [
+        1,
+        64,
+        26,
+        81
+      ],
+      [
+        1,
+        64,
+        101,
+        161
+      ],
+      [
+        1,
+        64,
+        504,
+        481
+      ]
+    ],
+    [
+      [
+        1,
+        64,
+        26,
+        81
+      ],
+      [
+        4,
+        64,
+        251,
+        161
+      ],
+      [
+        8,
+        64,
+        252,
+        161
+      ]
+    ]
+  ],
+  "engine_sha256": {
+    "encoder.plan": "e5df921902a9f521fee463d9a16338ed3c541ef584e0402e4db6dd18d66751be",
+    "decoder.plan": "5a94585ce60c73195cd32d3c1c171f3636b4628c784b7553a66af72a2035a0ae"
+  },
+  "validation": "built; waveform parity and performance not yet evaluated"
+}

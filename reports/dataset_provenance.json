@@ -1,0 +1,31 @@
+{
+  "source": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+  "archive_sha256": "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23",
+  "seed": 20261210,
+  "configuration": {
+    "root": "data/eval",
+    "speakers": 4,
+    "rates": [
+      8000,
+      16000,
+      48000
+    ],
+    "seconds": [
+      1,
+      5,
+      10
+    ],
+    "snr_db": [
+      0.0,
+      10.0
+    ]
+  },
+  "examples": 72,
+  "speakers": [
+    "1320",
+    "260",
+    "5639",
+    "6930"
+  ],
+  "limitation": "English, synthetic AWGN only; no multilingual or real-noise claim"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/reuse_accel/benchmark.py", line 106, in <module>
+    main()
+  File "/workspace/reuse_accel/benchmark.py", line 66, in main
+    timed(enhancer, audio, rate)
+  File "/workspace/reuse_accel/benchmark.py", line 29, in timed
+    raise RuntimeError("Invalid model output")
+RuntimeError: Invalid model output

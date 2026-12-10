@@ -144,6 +144,15 @@ histograms. Record achieved execution batch sizes separately from concurrency.
 Use a separate eager-FP32 server run (`REUSE_BACKEND=torch`,
 `REUSE_PRECISION=fp32`) for matched serving comparisons.
 
+Enhance one mono file through the server:
+
+```bash
+python -m reuse_accel.enhance noisy.wav enhanced.wav --url localhost:8000
+```
+
+Omit `--url` inside the GPU container to run the selected local TensorRT candidate.
+The WAV client preserves sample rate and sample count and saves float32 output.
+
 ## Delta gates
 
 ```bash

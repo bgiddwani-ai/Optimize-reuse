@@ -8,9 +8,13 @@
   },
   "gpu_hardware": "NVIDIA L4, 23034 MiB",
   "container_build": "passed",
-  "gpu_benchmarks": "FP32 complete; BF16 in progress",
-  "quality_delta": "pending",
-  "speedup": null,
+  "gpu_benchmarks": "All six local configurations complete; Triton serving matrix in progress",
+  "quality_delta": "All five local candidates passed all 72 paired checks",
+  "speedup": {
+    "scope": "local 16kHz 5-second batch one",
+    "selected_hybrid_vs_fp32": 1.283797754144139,
+    "eager_bf16_vs_fp32": 1.3601925019309609
+  },
   "deployment_scope": "candidate hybrid TensorRT encoder/decoders plus original Mamba CUDA kernels",
   "fp16_status": "rejected: eager autocast produced nonfinite output",
   "reference_16khz_5s": {

@@ -13,6 +13,9 @@ else
 fi
 case "$precision" in fp16|bf16) ;; *) exit 2;; esac
 mkdir -p artifacts/logs
+# GPU jobs run as container root; host-side log redirection needs host ownership.
+docker run --rm -v "$root:/workspace" "$image" \
+  chown -R "$(id -u):$(id -g)" /workspace/artifacts/logs
 # Prepare a fixed-shape load set and its exact local FP32 reference subset.
 docker run --rm -i -v "$root:/workspace" "$image" python - "$engine_variant" <<'PY'
 import json
@@ -63,4 +66,5 @@ for mode in torch-fp32 "torch-$precision" "hybrid-$precision"; do
   docker logs reuse-server > "artifacts/logs/server-$mode.log" 2>&1
   cleanup
 done
+docker run --rm -v "$root:/workspace" "$image" python -m reuse_accel.verify
 echo TRITON_MATRIX_COMPLETE

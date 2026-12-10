@@ -1,0 +1,5736 @@
+{"Layers": [{
+  "Name": "Reformatting CopyNode for Network Input encoded",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "encoded",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted encoded",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/phase_dense/dense_block.0/dense_block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_winograd_128x128_ldg1_ldg4_relu_tile148t_nt_v1",
+  "TacticValue": "0x94119b4c514b211a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.0/Conv]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_winograd_128x128_ldg1_ldg4_relu_tile148t_nt_v1",
+  "TacticValue": "0x94119b4c514b211a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.0/Conv]"
+},{
+  "Name": "__mye31_0_myl3_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl3_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl4_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl4_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye153_0_myl5_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl5_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl5_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl5_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl5_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl5_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl5_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_710 + ONNXTRT_Broadcast_5",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 22) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_766 + ONNXTRT_Broadcast_173",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 358) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl8_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl8_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 358) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.2/PRelu]"
+},{
+  "Name": "__mye31_0_myl10_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl10_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 22) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu]"
+},{
+  "Name": "encoded copy",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x00000000000003e8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/Concat]"
+},{
+  "Name": "encoded copy (1)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x00000000000003e8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/Concat]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [2,1],
+  "PostPadding": [2,1],
+  "Stride": [1,1],
+  "Dilation": [2,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride",
+  "TacticValue": "0x3712e3e595645874",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.0/Conv]"
+},{
+  "Name": "/phase_dense/dense_block.1/dense_block.1.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [2,1],
+  "PostPadding": [2,1],
+  "Stride": [1,1],
+  "Dilation": [2,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride",
+  "TacticValue": "0x3712e3e595645874",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.0/Conv]"
+},{
+  "Name": "__mye31_0_myl16_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl16_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl17_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl17_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye153_0_myl18_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl18_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl18_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl18_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl18_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl18_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl18_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_717 + ONNXTRT_Broadcast_13",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 47) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_773 + ONNXTRT_Broadcast_181",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 383) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl21_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl21_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 383) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.2/PRelu]"
+},{
+  "Name": "__mye31_0_myl23_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl23_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 47) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,192,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [4,1],
+  "PostPadding": [4,1],
+  "Stride": [1,1],
+  "Dilation": [4,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 110592},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride",
+  "TacticValue": "0x3712e3e595645874",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.0/Conv]"
+},{
+  "Name": "/phase_dense/dense_block.2/dense_block.2.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,192,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [4,1],
+  "PostPadding": [4,1],
+  "Stride": [1,1],
+  "Dilation": [4,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 110592},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride",
+  "TacticValue": "0x3712e3e595645874",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.0/Conv]"
+},{
+  "Name": "__mye31_0_myl27_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl27_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl28_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl28_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye153_0_myl29_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl29_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl29_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl29_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl29_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl29_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl29_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_724 + ONNXTRT_Broadcast_21",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 72) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_780 + ONNXTRT_Broadcast_189",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 408) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl32_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl32_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 408) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.2/PRelu]"
+},{
+  "Name": "__mye31_0_myl34_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl34_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 72) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [8,1],
+  "PostPadding": [8,1],
+  "Stride": [1,1],
+  "Dilation": [8,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride",
+  "TacticValue": "0x3712e3e595645874",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.0/Conv]"
+},{
+  "Name": "/phase_dense/dense_block.3/dense_block.3.0/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.0/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [8,1],
+  "PostPadding": [8,1],
+  "Stride": [1,1],
+  "Dilation": [8,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x64x8_stage2_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4_beta0_packed_stride",
+  "TacticValue": "0x3712e3e595645874",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.0/Conv]"
+},{
+  "Name": "__mye31_0_myl38_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl38_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl39_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl39_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.0/Conv_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x3051db0d4c7d51189286adece8d1d4c4",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye153_0_myl40_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl40_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl40_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl40_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl40_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]}",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xbc6e73e83f1743ede303a87e5cc25fb1",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl40_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl40_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_731 + ONNXTRT_Broadcast_29",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 97) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_787 + ONNXTRT_Broadcast_197",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 433) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl43_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl43_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.3/dense_block.3.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.3/dense_block.3.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.3/dense_block.3.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 433) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.2/PRelu]"
+},{
+  "Name": "__mye31_0_myl45_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl45_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf8ea39d2a8c50c64099a59f5497f2955",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 97) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000005",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu]"
+},{
+  "Name": "/magnitude/up_conv1/up_conv1.0/pad1/Pad_83 + /magnitude/up_conv1/up_conv1.0/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.0/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 24576},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0xa31d27de74b895ff",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.0/pad1/Pad]\u001e[ONNX Layer: /magnitude/up_conv1/up_conv1.0/conv/Conv]"
+},{
+  "Name": "/up1/up1.0/pad1/Pad_258 + /up1/up1.0/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up1/up1.0/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 24576},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize64x64x8_stage3_warpsize1x4x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0xa31d27de74b895ff",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.0/pad1/Pad]\u001e[ONNX Layer: /up1/up1.0/conv/Conv]"
+},{
+  "Name": "__mye31_0_myl49_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl49_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.0/conv/Conv_output_0",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]}",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x2e1c3108f336bafc891aa85d15e59087",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye31_0_myl50_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl50_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up1/up1.0/conv/Conv_output_0",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]}",
+    "Dimensions": [1,128,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x2e1c3108f336bafc891aa85d15e59087",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye1486_0_myl51_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl51_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl51_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_TranResh_myl51_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]}",
+    "Dimensions": [1,2,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_14",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0x7f33230fbfa034edb62670ab0130a6c8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.0/Reshape]\u001e[ONNX Layer: /up1/up1.0/Transpose]\u001f[ONNX Layer: /up1/up1.0/Reshape_1]"
+},{
+  "Name": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl51_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_14",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_14",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up1/up1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x36393a3e4ae767862a119ddf762cae6a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.1/ReduceMean]\u001f[ONNX Layer: /up1/up1.1/Sub]\u001f[ONNX Layer: /up1/up1.1/Pow]\u001f[ONNX Layer: /up1/up1.1/ReduceMean_1]\u001f[ONNX Layer: /up1/up1.1/Mul]\u001f[ONNX Layer: /up1/up1.1/Mul_1]\u001f[ONNX Layer: /up1/up1.1/Cast_1]\u001f[ONNX Layer: /up1/up1.1/Add_1]\u001f[ONNX Layer: /up1/up1.1/Sqrt]\u001f[ONNX Layer: /up1/up1.1/Div]\u001f[ONNX Layer: /up1/up1.1/Add]"
+},{
+  "Name": "__myl_TranResh_myl51_5",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]}",
+    "Dimensions": [1,2,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_16",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0x7f33230fbfa034edb62670ab0130a6c8",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.0/Reshape]\u001e[ONNX Layer: /magnitude/up_conv1/up_conv1.0/Transpose]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.0/Reshape_1]"
+},{
+  "Name": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl51_6",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_16",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_16",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x36393a3e4ae767862a119ddf762cae6a",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.1/ReduceMean]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Sub]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Pow]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Mul]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Mul_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Cast_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Add_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Sqrt]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Div]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl51_7",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl51_8",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_745 + ONNXTRT_Broadcast_93",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 214) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_801 + ONNXTRT_Broadcast_268",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 550) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye48_0_myl54_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl54_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up1/up1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up1/up1.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xdb50d74823485de583bda85095698002",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/up1/up1.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up1/up1.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 550) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up1/up1.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000009",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.2/PRelu]"
+},{
+  "Name": "__mye48_0_myl56_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl56_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv1/up_conv1.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xdb50d74823485de583bda85095698002",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/up_conv1/up_conv1.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv1/up_conv1.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 214) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000009",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.2/PRelu]"
+},{
+  "Name": "/Transpose",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/up1/up1.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/Transpose_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /Transpose]"
+},{
+  "Name": "/magnitude/Transpose",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/Transpose_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/Transpose]"
+},{
+  "Name": "/magnitude/up_conv2/up_conv2.0/pad1/Pad_154 + /magnitude/up_conv2/up_conv2.0/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/Transpose_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.0/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 49152},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x128_relu_medium_nn_v1",
+  "TacticValue": "0xf067e6205da31c2e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.0/pad1/Pad]\u001e[ONNX Layer: /magnitude/up_conv2/up_conv2.0/conv/Conv]"
+},{
+  "Name": "/up2/up2.0/pad1/Pad_329 + /up2/up2.0/conv/Conv",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/Transpose_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up2/up2.0/conv/Conv_output_0",
+    "Location": "Device",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 49152},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x128_relu_medium_nn_v1",
+  "TacticValue": "0xf067e6205da31c2e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.0/pad1/Pad]\u001e[ONNX Layer: /up2/up2.0/conv/Conv]"
+},{
+  "Name": "__mye48_0_myl62_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl62_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.0/conv/Conv_output_0",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]}",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xc9000341669c3d21ac866aee44be0d91",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye48_0_myl63_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl63_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up2/up2.0/conv/Conv_output_0",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]}",
+    "Dimensions": [1,256,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xc9000341669c3d21ac866aee44be0d91",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye1503_0_myl64_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_TranResh_myl64_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]}",
+    "Dimensions": [1,4,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_14",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0xf1f1cc2fc7e7a4a739adc5df854be44a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.0/Reshape]\u001e[ONNX Layer: /up2/up2.0/Transpose]\u001f[ONNX Layer: /up2/up2.0/Reshape_1]"
+},{
+  "Name": "__myl_Move_myl64_2",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Move_0xeb875cf5920f727a31a76b76b555658f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.1/ReduceMean]"
+},{
+  "Name": "__myl_Move_myl64_3",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_16",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Move_0xeb875cf5920f727a31a76b76b555658f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.1/ReduceMean_1]"
+},{
+  "Name": "__mye5684_myl64_4",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__mye5686_myl64_5",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_CastCastSubMulCastCastAddSqrtDivMulMulAddCastMeanMean_myl64_6",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_16",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_14",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_14",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up2/up2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__mye4567",
+    "Dimensions": [3712,9],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye4577",
+    "Dimensions": [3712,9],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastCastSubMulCastCastAddSqrtDivMulMulAddCastMeanMean_0x2e684153f5a2a78380ff565c174d3e1a",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /up2/up2.1/ReduceMean]\u001f[ONNX Layer: /up2/up2.1/Sub]\u001f[ONNX Layer: /up2/up2.1/Pow]\u001f[ONNX Layer: /up2/up2.1/ReduceMean_1]\u001f[ONNX Layer: /up2/up2.1/Mul]\u001f[ONNX Layer: /up2/up2.1/Mul_1]\u001f[ONNX Layer: /up2/up2.1/Cast_1]\u001f[ONNX Layer: /up2/up2.1/Add_1]\u001f[ONNX Layer: /up2/up2.1/Sqrt]\u001f[ONNX Layer: /up2/up2.1/Div]\u001f[ONNX Layer: /up2/up2.1/Add]"
+},{
+  "Name": "__myl_TranResh_myl64_7",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]}",
+    "Dimensions": [1,4,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_20",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0xf1f1cc2fc7e7a4a739adc5df854be44a",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.0/Reshape]\u001e[ONNX Layer: /magnitude/up_conv2/up_conv2.0/Transpose]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.0/Reshape_1]"
+},{
+  "Name": "__mye5688_myl64_8",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "__myl_Move_myl64_9",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_21",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Move_0xeb875cf5920f727a31a76b76b555658f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.1/ReduceMean]"
+},{
+  "Name": "__myl_Move_myl64_10",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_22",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Move_0xeb875cf5920f727a31a76b76b555658f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.1/ReduceMean_1]"
+},{
+  "Name": "__mye5690_myl64_11",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "__myl_CastCastSubMulCastCastAddSqrtDivMulMulAddCastMeanMean_myl64_12",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_22",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_20",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_21",
+    "Dimensions": [64],
+    "Format/Datatype": "Int32"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_20",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__mye4557",
+    "Dimensions": [3712,9],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "__mye4587",
+    "Dimensions": [3712,9],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastCastSubMulCastCastAddSqrtDivMulMulAddCastMeanMean_0x2e684153f5a2a78380ff565c174d3e1a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.1/ReduceMean]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Sub]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Pow]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Mul]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Mul_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Cast_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Add_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Sqrt]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Div]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Add]"
+},{
+  "Name": "onnx::PRelu_759 + ONNXTRT_Broadcast_164",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 332) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_815 + ONNXTRT_Broadcast_339",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 668) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye65_0_myl67_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl67_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up2/up2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up2/up2.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf009142f50b4b3e2a50cb3a6c9636dcf",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/up2/up2.2/PRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 668) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/up2/up2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/up2/up2.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up2/up2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/up2/up2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up2/up2.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000008",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.2/PRelu]"
+},{
+  "Name": "__mye65_0_myl70_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl70_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.1/Cast_1_output_0",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv2/up_conv2.2/PRelu)",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xf009142f50b4b3e2a50cb3a6c9636dcf",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/magnitude/up_conv2/up_conv2.2/PRelu)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 332) [Shuffle]_output",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/up_conv2/up_conv2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/up_conv2/up_conv2.2/PRelu)",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv2/up_conv2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/up_conv2/up_conv2.2/PRelu)",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000008",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.2/PRelu]"
+},{
+  "Name": "/Transpose_1",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/up2/up2.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /Transpose_1",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /Transpose_1]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /Transpose_1",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /Transpose_1",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/Transpose_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/magnitude/Transpose_1",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.2/PRelu_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/Transpose_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/Transpose_1]"
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 0 to /magnitude/final_conv/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "/magnitude/Transpose_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /magnitude/final_conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/magnitude/final_conv/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to /magnitude/final_conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /magnitude/final_conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 64},
+  "Bias": {"Type": "Float", "Count": 1},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_m_launch_param32x4x4_strided_copyx_unit_stride",
+  "TacticValue": "0x000000000002050c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/final_conv/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /magnitude/final_conv/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /magnitude/final_conv/Conv",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "magnitude",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/imag/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/Transpose_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /imag/Conv",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 64},
+  "Bias": {"Type": "Float", "Count": 1},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_m_launch_param32x4x4_strided_copyx_unit_stride",
+  "TacticValue": "0x000000000002050c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /imag/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /imag/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /imag/Conv",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "imag",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/real/Conv",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/Transpose_1_output_0",
+    "Location": "Device",
+    "Dimensions": [1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /real/Conv",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 64},
+  "Bias": {"Type": "Float", "Count": 1},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_m_launch_param32x4x4_strided_copyx_unit_stride",
+  "TacticValue": "0x000000000002050c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /real/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /real/Conv",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /real/Conv",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "real",
+    "Location": "Device",
+    "Dimensions": [1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Network Input encoded [profile 1]",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "encoded [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted encoded [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/phase_dense/dense_block.0/dense_block.0.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x64x8_warpsize8x1x1_wngd2x2",
+  "TacticValue": "0x0190806602534cfd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.0/Conv]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [1,1],
+  "PostPadding": [1,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 36864},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_wngd_f32f32_f32_f32_nchwkcrs_nchw_tilesize8x16x64x8_warpsize8x1x1_wngd2x2",
+  "TacticValue": "0x0190806602534cfd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.0/Conv]"
+},{
+  "Name": "__mye36_0_myl86_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl86_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x46b193353c875ff7393ef976b9d721ad",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl87_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl87_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x46b193353c875ff7393ef976b9d721ad",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye158_0_myl88_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl88_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl88_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl88_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl88_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.0/dense_block.0.1/Constant_output_0 + ONNXTRT_Broadcast.../magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl88_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl88_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_710 + ONNXTRT_Broadcast_5 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 22) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_766 + ONNXTRT_Broadcast_173 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 358) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl91_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl91_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.0/dense_block.0.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xd73746f7999e025b0dbf570529b28ba1",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 358) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/phase_dense/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.0/dense_block.0.2/PRelu]"
+},{
+  "Name": "__mye36_0_myl94_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl94_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.0/dense_block.0.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xd73746f7999e025b0dbf570529b28ba1",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 22) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.0/dense_block.0.2/PRelu]"
+},{
+  "Name": "encoded copy [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x00000000000003e8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/Concat]"
+},{
+  "Name": "encoded copy [profile 1] (1)",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "Reformatted encoded [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "CONCAT",
+  "TacticValue": "0x00000000000003e8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/Concat]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [2,1],
+  "PostPadding": [2,1],
+  "Stride": [1,1],
+  "Dilation": [2,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4",
+  "TacticValue": "0xf48db81f02eca9ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.0/Conv]"
+},{
+  "Name": "/phase_dense/dense_block.1/dense_block.1.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [2,1],
+  "PostPadding": [2,1],
+  "Stride": [1,1],
+  "Dilation": [2,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 73728},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4",
+  "TacticValue": "0xf48db81f02eca9ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.0/Conv]"
+},{
+  "Name": "__mye36_0_myl101_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl101_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xeec2a091bc04796a384bdd3cdaa15f2d",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl102_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl102_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xeec2a091bc04796a384bdd3cdaa15f2d",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye158_0_myl103_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl103_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl103_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl103_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl103_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.1/dense_block.1.1/Constant_output_0 + ONNXTRT_Broadcast_7.../magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl103_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl103_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_717 + ONNXTRT_Broadcast_13 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 47) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_773 + ONNXTRT_Broadcast_181 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 383) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl106_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl106_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.1/dense_block.1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xd73746f7999e025b0dbf570529b28ba1",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 383) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/phase_dense/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.1/dense_block.1.2/PRelu]"
+},{
+  "Name": "__mye36_0_myl109_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl109_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.1/dense_block.1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xd73746f7999e025b0dbf570529b28ba1",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 47) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.1/dense_block.1.2/PRelu]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,192,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [4,1],
+  "PostPadding": [4,1],
+  "Stride": [1,1],
+  "Dilation": [4,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 110592},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4",
+  "TacticValue": "0xf48db81f02eca9ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.0/Conv]"
+},{
+  "Name": "/phase_dense/dense_block.2/dense_block.2.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,192,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [4,1],
+  "PostPadding": [4,1],
+  "Stride": [1,1],
+  "Dilation": [4,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 110592},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4",
+  "TacticValue": "0xf48db81f02eca9ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.0/Conv]"
+},{
+  "Name": "__mye36_0_myl114_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl114_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xeec2a091bc04796a384bdd3cdaa15f2d",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl115_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl115_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xeec2a091bc04796a384bdd3cdaa15f2d",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye158_0_myl116_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl116_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl116_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl116_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl116_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.2/dense_block.2.1/Constant_output_0 + ONNXTRT_Broadcast_15.../magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl116_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl116_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_724 + ONNXTRT_Broadcast_21 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 72) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_780 + ONNXTRT_Broadcast_189 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 408) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl119_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl119_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.2/dense_block.2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xd73746f7999e025b0dbf570529b28ba1",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 408) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/phase_dense/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.2/dense_block.2.2/PRelu]"
+},{
+  "Name": "__mye36_0_myl122_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl122_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.2/dense_block.2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xd73746f7999e025b0dbf570529b28ba1",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 72) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.2/dense_block.2.2/PRelu]"
+},{
+  "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [8,1],
+  "PostPadding": [8,1],
+  "Stride": [1,1],
+  "Dilation": [8,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4",
+  "TacticValue": "0xf48db81f02eca9ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.0/Conv]"
+},{
+  "Name": "/phase_dense/dense_block.3/dense_block.3.0/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/Concat_2_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.0/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [3,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [8,1],
+  "PostPadding": [8,1],
+  "Stride": [1,1],
+  "Dilation": [8,1],
+  "OutMaps": 64,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 147456},
+  "Bias": {"Type": "Float", "Count": 64},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nhwckrsc_nhwc_tilesize128x64x8_stage3_warpsize2x2x1_g1_ffma_t1r3s3_aligna4_alignc4",
+  "TacticValue": "0xf48db81f02eca9ee",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.0/Conv]"
+},{
+  "Name": "__mye36_0_myl127_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl127_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xeec2a091bc04796a384bdd3cdaa15f2d",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl128_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl128_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.0/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0xeec2a091bc04796a384bdd3cdaa15f2d",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye158_0_myl129_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl129_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl129_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl129_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/ReduceMean]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Sub]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Pow]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/ReduceMean_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Mul]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Mul_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Cast_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Add_1]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Sqrt]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Div]\u001f[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.1/Add]"
+},{
+  "Name": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl129_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/dense_block/dense_block.3/dense_block.3.1/Constant_output_0 + ONNXTRT_Broadcast_23.../magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_MoveCastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x6f47722f86b85245f61208f3064c21cb",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/ReduceMean]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Sub]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Pow]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Mul]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Mul_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Add_1]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Sqrt]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Div]\u001f[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl129_5",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl129_6",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_731 + ONNXTRT_Broadcast_29 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 97) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_787 + ONNXTRT_Broadcast_197 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 433) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl132_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl132_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.3/dense_block.3.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0x059a10ba9397e495e3ef0396a1820f18",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/phase_dense/dense_block.3/dense_block.3.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/phase_dense/dense_block.3/dense_block.3.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 433) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x000000000000001c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /phase_dense/dense_block.3/dense_block.3.2/PRelu]"
+},{
+  "Name": "__mye36_0_myl134_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl134_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0x059a10ba9397e495e3ef0396a1820f18",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 97) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x000000000000001c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu]"
+},{
+  "Name": "/magnitude/up_conv1/up_conv1.0/pad1/Pad_83 + /magnitude/up_conv1/up_conv1.0/conv/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/dense_block/dense_block.3/dense_block.3.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.0/conv/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 24576},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0xbb8c3889c7eacd30",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.0/pad1/Pad]\u001e[ONNX Layer: /magnitude/up_conv1/up_conv1.0/conv/Conv]"
+},{
+  "Name": "/up1/up1.0/pad1/Pad_258 + /up1/up1.0/conv/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/phase_dense/dense_block.3/dense_block.3.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up1/up1.0/conv/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 128,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 24576},
+  "Bias": {"Type": "Float", "Count": 128},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize256x128x8_stage3_warpsize4x2x1_g1_ffma_aligna4_alignc4",
+  "TacticValue": "0xbb8c3889c7eacd30",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.0/pad1/Pad]\u001e[ONNX Layer: /up1/up1.0/conv/Conv]"
+},{
+  "Name": "__mye36_0_myl138_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl138_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.0/conv/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x90178209f6be89498257c0d26a91c2c7",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye36_0_myl139_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl139_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up1/up1.0/conv/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,128,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x90178209f6be89498257c0d26a91c2c7",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye1491_0_myl140_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl140_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl140_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_TranResh_myl140_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,2,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0x2736db8c7e0730c129e423f80337edbb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.0/Reshape]\u001e[ONNX Layer: /up1/up1.0/Transpose]\u001f[ONNX Layer: /up1/up1.0/Reshape_1]"
+},{
+  "Name": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl140_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up1/up1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xdb1b89a92825dc809a228dd1f83c4fdd",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.1/ReduceMean]\u001f[ONNX Layer: /up1/up1.1/Sub]\u001f[ONNX Layer: /up1/up1.1/Pow]\u001f[ONNX Layer: /up1/up1.1/ReduceMean_1]\u001f[ONNX Layer: /up1/up1.1/Mul]\u001f[ONNX Layer: /up1/up1.1/Mul_1]\u001f[ONNX Layer: /up1/up1.1/Cast_1]\u001f[ONNX Layer: /up1/up1.1/Add_1]\u001f[ONNX Layer: /up1/up1.1/Sqrt]\u001f[ONNX Layer: /up1/up1.1/Div]\u001f[ONNX Layer: /up1/up1.1/Add]"
+},{
+  "Name": "__myl_TranResh_myl140_5",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv1/up_conv1.1/Constant_output_0 + ONNXTRT_Broadcast_87.../magnitude/up_conv1/up_conv1.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,2,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_17",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0x2736db8c7e0730c129e423f80337edbb",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.0/Reshape]\u001e[ONNX Layer: /magnitude/up_conv1/up_conv1.0/Transpose]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.0/Reshape_1]"
+},{
+  "Name": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl140_6",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_17",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_17",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0xdb1b89a92825dc809a228dd1f83c4fdd",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.1/ReduceMean]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Sub]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Pow]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Mul]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Mul_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Cast_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Add_1]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Sqrt]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Div]\u001f[ONNX Layer: /magnitude/up_conv1/up_conv1.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl140_7",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl140_8",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_745 + ONNXTRT_Broadcast_93 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 214) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_801 + ONNXTRT_Broadcast_268 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 550) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye53_0_myl143_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl143_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up1/up1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up1/up1.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0x394a3b8fa7f8be31f17cc25db088a8ba",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/up1/up1.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up1/up1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 550) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up1/up1.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up1/up1.2/PRelu]"
+},{
+  "Name": "__mye53_0_myl145_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl145_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv1/up_conv1.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0x394a3b8fa7f8be31f17cc25db088a8ba",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/up_conv1/up_conv1.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv1/up_conv1.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 214) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv1/up_conv1.2/PRelu]"
+},{
+  "Name": "/Transpose [profile 1]",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/up1/up1.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/Transpose_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /Transpose]"
+},{
+  "Name": "/magnitude/Transpose [profile 1]",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv1/up_conv1.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/Transpose_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/Transpose]"
+},{
+  "Name": "/magnitude/up_conv2/up_conv2.0/pad1/Pad_154 + /magnitude/up_conv2/up_conv2.0/conv/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/Transpose_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.0/conv/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 49152},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x128_relu_medium_nn_v1",
+  "TacticValue": "0xf067e6205da31c2e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.0/pad1/Pad]\u001e[ONNX Layer: /magnitude/up_conv2/up_conv2.0/conv/Conv]"
+},{
+  "Name": "/up2/up2.0/pad1/Pad_329 + /up2/up2.0/conv/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/Transpose_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up2/up2.0/conv/Conv_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,3],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,1],
+  "PostPadding": [0,1],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 256,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 49152},
+  "Bias": {"Type": "Float", "Count": 256},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "ampere_scudnn_128x128_relu_medium_nn_v1",
+  "TacticValue": "0xf067e6205da31c2e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.0/pad1/Pad]\u001e[ONNX Layer: /up2/up2.0/conv/Conv]"
+},{
+  "Name": "__mye53_0_myl151_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl151_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.0/conv/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x8b07fa66cf8925f0d19908f9ff594350",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye53_0_myl152_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl152_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up2/up2.0/conv/Conv_output_0 [profile 1]",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,256,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_Cast_0x8b07fa66cf8925f0d19908f9ff594350",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye1508_0_myl153_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^signal^1_myl153_1",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "entry^bb^wait^1_myl153_2",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 1,
+  "Metadata": ""
+},{
+  "Name": "__myl_TranResh_myl153_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,4,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0x06b6d328450e972e23180573c1d7e1cf",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.0/Reshape]\u001e[ONNX Layer: /up2/up2.0/Transpose]\u001f[ONNX Layer: /up2/up2.0/Reshape_1]"
+},{
+  "Name": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl153_4",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_15",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up2/up2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x045582393372bc2eb7422576a058476f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.1/ReduceMean]\u001f[ONNX Layer: /up2/up2.1/Sub]\u001f[ONNX Layer: /up2/up2.1/Pow]\u001f[ONNX Layer: /up2/up2.1/ReduceMean_1]\u001f[ONNX Layer: /up2/up2.1/Mul]\u001f[ONNX Layer: /up2/up2.1/Mul_1]\u001f[ONNX Layer: /up2/up2.1/Cast_1]\u001f[ONNX Layer: /up2/up2.1/Add_1]\u001f[ONNX Layer: /up2/up2.1/Sqrt]\u001f[ONNX Layer: /up2/up2.1/Div]\u001f[ONNX Layer: /up2/up2.1/Add]"
+},{
+  "Name": "__myl_TranResh_myl153_5",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to {ForeignNode[/magnitude/up_conv2/up_conv2.1/Constant_output_0 + ONNXTRT_Broadcast_158.../magnitude/up_conv2/up_conv2.1/Cast_1]} [profile 1]",
+    "Dimensions": [-1,4,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_17",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_TranResh_0x06b6d328450e972e23180573c1d7e1cf",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.0/Reshape]\u001e[ONNX Layer: /magnitude/up_conv2/up_conv2.0/Transpose]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.0/Reshape_1]"
+},{
+  "Name": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_myl153_6",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_17",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_17",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "TacticName": "__myl_CastMeanCastSubMulCastMeanCastAddSqrtDivMulMulAddCast_0x045582393372bc2eb7422576a058476f",
+  "StreamId": 1,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.1/ReduceMean]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Sub]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Pow]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/ReduceMean_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Mul]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Mul_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Cast_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Add_1]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Sqrt]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Div]\u001f[ONNX Layer: /magnitude/up_conv2/up_conv2.1/Add]"
+},{
+  "Name": "exit^bb^signal^1_myl153_7",
+  "LayerType": "signal",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 1,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "exit^bb^wait^1_myl153_8",
+  "LayerType": "wait",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "EventId": 2,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_759 + ONNXTRT_Broadcast_164 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 332) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "onnx::PRelu_815 + ONNXTRT_Broadcast_339 [profile 1]",
+  "LayerType": "Constant",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "(Unnamed Layer* 668) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Constant",
+  "weights": {"Type": "Float", "Count": 64},
+  "dimensions": [1,64,1,1],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__mye70_0_myl156_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl156_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/up2/up2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up2/up2.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0xcfb0c946570161bf09559aff8c4621f6",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "Reformatting CopyNode for Input Tensor 1 to PWN(/up2/up2.2/PRelu) [profile 1]",
+  "LayerType": "Reformat",
+  "Inputs": [
+  {
+    "Name": "(Unnamed Layer* 668) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/up2/up2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Reformat",
+  "Origin": "REFORMAT",
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/up2/up2.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/up2/up2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "Reformatted Input Tensor 1 to PWN(/up2/up2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/up2/up2.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x000000000000001c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /up2/up2.2/PRelu]"
+},{
+  "Name": "__mye70_0_myl159_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl159_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.1/Cast_1_output_0 [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "BFloat16"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv2/up_conv2.2/PRelu) [profile 1]",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_Cast_0x19e1de72596d43d7435d95ddab3d1fd1",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "PWN(/magnitude/up_conv2/up_conv2.2/PRelu) [profile 1]",
+  "LayerType": "PointWiseV2",
+  "Inputs": [
+  {
+    "Name": "Reformatted Input Tensor 0 to PWN(/magnitude/up_conv2/up_conv2.2/PRelu) [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  },
+  {
+    "Name": "(Unnamed Layer* 332) [Shuffle]_output [profile 1]",
+    "Location": "Device",
+    "Dimensions": [1,64,1,1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "PointWise",
+  "ParameterSubType": "PointWiseExpression",
+  "NbInputArgs": 2,
+  "InputArgs": ["arg0", "arg1"],
+  "NbOutputVars": 1,
+  "OutputVars": ["var2"],
+  "NbParams": 0,
+  "Params": [],
+  "NbLiterals": 1,
+  "Literals": ["0.000000e+00f"],
+  "NbOperations": 3,
+  "Operations": ["auto const var0 = pwgen::iMul(arg0, arg1);", "auto const var1 = pwgen::iGreaterOrEqual(arg0, literal0);", "auto const var2 = pwgen::iSelect(var1, arg0, var0);"],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/up_conv2/up_conv2.2/PRelu]"
+},{
+  "Name": "/Transpose_1 [profile 1]",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/up2/up2.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/Transpose_1_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /Transpose_1]"
+},{
+  "Name": "/magnitude/Transpose_1 [profile 1]",
+  "LayerType": "Shuffle",
+  "Inputs": [
+  {
+    "Name": "/magnitude/up_conv2/up_conv2.2/PRelu_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/magnitude/Transpose_1_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Shuffle",
+  "FirstTranspose": [0,1,3,2],
+  "Reshape": "nbDims=-1",
+  "SecondTranspose": [0,1,2,3],
+  "ZeroIsPlaceholder": 1,
+  "TacticValue": "0x0000000000000001",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/Transpose_1]"
+},{
+  "Name": "/magnitude/final_conv/Conv [profile 1]",
+  "LayerType": "CaskConvolution",
+  "Inputs": [
+  {
+    "Name": "/magnitude/Transpose_1_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "magnitude [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 64},
+  "Bias": {"Type": "Float", "Count": 1},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f32f32_f32f32_f32_nchwkcrs_nchw_tilesize128x32x8_stage3_warpsize2x2x1_g1_ffma_simple_t1r1s1_aligna4_alignc4",
+  "TacticValue": "0x828d0ea88c66fce7",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /magnitude/final_conv/Conv]"
+},{
+  "Name": "/imag/Conv [profile 1]",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/Transpose_1_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /imag/Conv [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 64},
+  "Bias": {"Type": "Float", "Count": 1},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_nn_n_int32_unit_m_launch_param16x8x1_strided_unit_stride",
+  "TacticValue": "0x0000000000020882",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /imag/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /imag/Conv [profile 1]",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /imag/Conv [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "imag [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/real/Conv [profile 1]",
+  "LayerType": "CaskGemmConvolution",
+  "Inputs": [
+  {
+    "Name": "/Transpose_1_output_0 [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,64,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /real/Conv [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "ParameterType": "Convolution",
+  "Kernel": [1,1],
+  "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+  "PrePadding": [0,0],
+  "PostPadding": [0,0],
+  "Stride": [1,1],
+  "Dilation": [1,1],
+  "OutMaps": 1,
+  "Groups": 1,
+  "Weights": {"Type": "Float", "Count": 64},
+  "Bias": {"Type": "Float", "Count": 1},
+  "HasBias": 1,
+  "HasReLU": 0,
+  "HasSparseWeights": 0,
+  "HasDynamicFilter": 0,
+  "HasDynamicBias": 0,
+  "HasResidual": 0,
+  "ConvXAsActInputIdx": -1,
+  "BiasAsActInputIdx": -1,
+  "ResAsActInputIdx": -1,
+  "Activation": "NONE",
+  "TacticName": "sm50_xmma_cublas_gemvx_f32f32_f32_f32_nn_n_int32_unit_m_launch_param16x8x1_strided_unit_stride",
+  "TacticValue": "0x0000000000020882",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /real/Conv]"
+},{
+  "Name": "Reformatting CopyNode for Output Tensor 0 to /real/Conv [profile 1]",
+  "LayerType": "NoOp",
+  "Inputs": [
+  {
+    "Name": "Reformatted Output Tensor 0 to /real/Conv [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "real [profile 1]",
+    "Location": "Device",
+    "Dimensions": [-1,1,-1,-1],
+    "Format/Datatype": "Float"
+  }],
+  "TacticValue": "0x0000000000000000",
+  "StreamId": 0,
+  "Metadata": ""
+}],
+"Bindings": ["encoded"
+,"magnitude"
+,"real"
+,"imag"
+]}
