@@ -7,9 +7,13 @@ python scripts/prepare_eval.py --speakers 4 --rates 8000 16000 48000 --seconds 1
 manifest=data/eval/manifest.jsonl
 python -m reuse_accel.benchmark --manifest "$manifest" --output artifacts/results/reference \
   > artifacts/logs/reference.log 2>&1
-for precision in fp16 bf16; do
-  python -m reuse_accel.benchmark --manifest "$manifest" --precision "$precision" \
-    --output "artifacts/results/torch-$precision" > "artifacts/logs/torch-$precision.log" 2>&1
+for precision in bf16 fp16; do
+  if ! python -m reuse_accel.benchmark --manifest "$manifest" --precision "$precision" \
+    --output "artifacts/results/torch-$precision" > "artifacts/logs/torch-$precision.log" 2>&1; then
+    printf '{"status":"rejected","stage":"eager_validation","precision":"%s"}\n' "$precision" \
+      > "artifacts/results/torch-$precision/rejected.json"
+    continue
+  fi
   python -m reuse_accel.quality --reference artifacts/results/reference \
     --candidate "artifacts/results/torch-$precision" --perceptual \
     --output "artifacts/results/quality-torch-$precision.json" \

@@ -14,6 +14,10 @@ Optional CUDA graphs reduce host launch overhead for exact repeated shapes.
 Current validation and measured results are recorded in `reports/`. Do not infer
 a speedup or quality pass from the presence of build/benchmark code.
 
+On the recorded evaluation, **eager FP16 autocast produced nonfinite output and
+was rejected**. Eager BF16 passed all 72 paired checks. BF16 is the serving
+default; TensorRT and serving qualification status are recorded separately.
+
 ## Requirements
 
 Linux x86-64, an NVIDIA GPU supporting the requested precision, a compatible
@@ -71,8 +75,10 @@ docker run --rm --gpus all --shm-size=2g -v "$PWD:/workspace" reuse-opt:latest \
 The matrix contains eager FP32, eager FP16/BF16, hybrid FP16/BF16, and hybrid with
 CUDA graphs. All backends use the same input IDs and source hashes. Requests are
 grouped by exact rate and length without time padding. Build profiles cover
-approximately 0.5–10 seconds at the seven model-supported sample rates with
-batches up to eight. Longer audio needs separately evaluated chunking or larger
+approximately 0.5–10 seconds at the seven model-supported sample rates at batch
+one. A separate profile allows batches up to eight at up to 16 kHz / 5 seconds.
+The server splits larger scheduled batches when the selected profile requires it.
+Longer audio needs separately evaluated chunking or larger
 profiles; this repository does not silently change long-audio semantics.
 
 `benchmark.py` accepts `--batch-size 1`, `4`, or `8` for a batch sweep. Three
@@ -90,8 +96,8 @@ present a concurrency gain as a single-request latency gain.
 ```bash
 docker run --rm --gpus all --shm-size=2g --name reuse-server \
   -p 127.0.0.1:8000:8000 -p 127.0.0.1:8001:8001 -p 127.0.0.1:8002:8002 \
-  -v "$PWD:/workspace" -e REUSE_PRECISION=fp16 \
-  -e REUSE_BACKEND=hybrid -e REUSE_ENGINES=/workspace/artifacts/engines/fp16 \
+  -v "$PWD:/workspace" -e REUSE_PRECISION=bf16 \
+  -e REUSE_BACKEND=hybrid -e REUSE_ENGINES=/workspace/artifacts/engines/bf16 \
   -e REUSE_CUDA_GRAPH=0 reuse-opt:latest bash scripts/serve.sh
 ```
 
@@ -106,8 +112,8 @@ Benchmark both settings under the actual traffic mix before enabling it.
 for c in 1 4 8 16 32; do
   docker run --rm --network host -v "$PWD:/workspace" reuse-opt:latest \
     python -m reuse_accel.client_benchmark --manifest data/eval/manifest.jsonl \
-    --concurrency "$c" --backend hybrid --precision fp16 \
-    --output "artifacts/results/triton-fp16-c$c"
+    --concurrency "$c" --backend hybrid --precision bf16 \
+    --output "artifacts/results/triton-bf16-c$c"
 done
 ```
 
@@ -121,8 +127,8 @@ Use a separate eager-FP32 server run (`REUSE_BACKEND=torch`,
 
 ```bash
 python -m reuse_accel.quality --reference artifacts/results/reference \
-  --candidate artifacts/results/hybrid-fp16-eager --perceptual \
-  --output artifacts/results/quality-fp16.json
+  --candidate artifacts/results/hybrid-bf16-eager --perceptual \
+  --output artifacts/results/quality-bf16.json
 ```
 
 The scorer checks complete matching IDs/input hashes and finite, length-matched

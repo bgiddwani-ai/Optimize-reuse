@@ -11,7 +11,7 @@ from .model import configure, load_model
 from .subgraphs import Encoder, Decoder
 
 
-def build_engine(onnx, plan, inputs, precision, workspace_gib):
+def build_engine(onnx, plan, profiles, precision, workspace_gib):
     import tensorrt as trt
     if not trt.__version__.startswith("10.9."):
         raise RuntimeError(f"Qualified builder API is TensorRT 10.9, found {trt.__version__}")
@@ -34,10 +34,11 @@ def build_engine(onnx, plan, inputs, precision, workspace_gib):
             layer.precision = trt.float32
             for output in range(layer.num_outputs):
                 layer.set_output_type(output, trt.float32)
-    profile = builder.create_optimization_profile()
-    for name, shapes in inputs.items():
-        profile.set_shape(name, *shapes)
-    config.add_optimization_profile(profile)
+    for inputs in profiles:
+        profile = builder.create_optimization_profile()
+        for name, shapes in inputs.items():
+            profile.set_shape(name, *shapes)
+        config.add_optimization_profile(profile)
     serialized = builder.build_serialized_network(network, config)
     if serialized is None:
         raise RuntimeError(f"TensorRT build failed: {onnx}")
@@ -84,14 +85,17 @@ def main():
     import onnx
     for name in ("encoder", "decoder"):
         onnx.checker.check_model(onnx.load(str(out / f"{name}.onnx")))
-    encoder_shapes = ((1, 161, 101), (1, 321, 401), (args.max_batch, 961, frames))
+    encoder_shapes = [
+        ((1, 161, 101), (1, 321, 401), (1, 961, frames)),
+        ((1, 161, 101), (min(4, args.max_batch), 321, 1001), (args.max_batch, 321, 1004)),
+    ]
     # Conv stride-4 shape is floor((T+2-1)/4)+1; F stride-2 is floor((F-1)/2)+1.
-    decoder_shapes = tuple((s[0], 64, (s[2] + 1) // 4 + 1, (s[1] - 1) // 2 + 1)
-                           for s in encoder_shapes)
+    decoder_shapes = [tuple((s[0], 64, (s[2] + 1) // 4 + 1, (s[1] - 1) // 2 + 1)
+                            for s in profile) for profile in encoder_shapes]
     build_engine(out / "encoder.onnx", out / "encoder.plan",
-                 {"magnitude": encoder_shapes, "phase": encoder_shapes},
+                 [{"magnitude": shapes, "phase": shapes} for shapes in encoder_shapes],
                  args.precision, args.workspace_gib)
-    build_engine(out / "decoder.onnx", out / "decoder.plan", {"encoded": decoder_shapes},
+    build_engine(out / "decoder.onnx", out / "decoder.plan", [{"encoded": s} for s in decoder_shapes],
                  args.precision, args.workspace_gib)
     import tensorrt as trt
     (out / "build.json").write_text(json.dumps({

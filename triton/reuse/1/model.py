@@ -14,8 +14,8 @@ class TritonPythonModel:
         self.enhancer = Enhancer(
             os.getenv("REUSE_SNAPSHOT", "/workspace/artifacts/upstream"),
             os.getenv("REUSE_BACKEND", "hybrid"),
-            os.getenv("REUSE_PRECISION", "fp16"),
-            os.getenv("REUSE_ENGINES", "/workspace/artifacts/engines/fp16"),
+            os.getenv("REUSE_PRECISION", "bf16"),
+            os.getenv("REUSE_ENGINES", "/workspace/artifacts/engines/bf16"),
             os.getenv("REUSE_CUDA_GRAPH", "0") == "1")
 
     def execute(self, requests):
@@ -36,7 +36,10 @@ class TritonPythonModel:
             try:
                 audio = np.concatenate([x for _, x in group], axis=0)
                 with torch.inference_mode():
-                    enhanced = self.enhancer(torch.from_numpy(audio).cuda(), rate).cpu().numpy()
+                    capacity = self.enhancer.maximum_batch(rate, samples)
+                    enhanced = np.concatenate([
+                        self.enhancer(torch.from_numpy(audio[i:i + capacity]).cuda(), rate).cpu().numpy()
+                        for i in range(0, len(audio), capacity)], axis=0)
                 if not np.isfinite(enhanced).all() or enhanced.shape != audio.shape:
                     raise ValueError("Invalid enhanced output")
                 offset = 0

@@ -3,10 +3,14 @@ set -euo pipefail
 manifest=${1:?Usage: local_matrix.sh MANIFEST}
 mkdir -p artifacts/results
 python -m reuse_accel.benchmark --manifest "$manifest" --output artifacts/results/reference
-for precision in fp16 bf16; do
+for precision in bf16 fp16; do
+  if ! python -m reuse_accel.benchmark --manifest "$manifest" --precision "$precision" \
+    --output "artifacts/results/torch-$precision" > "artifacts/results/torch-$precision.log" 2>&1; then
+    printf '{"status":"rejected","stage":"eager_validation","precision":"%s"}\n' "$precision" \
+      > "artifacts/results/torch-$precision/rejected.json"
+    continue
+  fi
   python -m reuse_accel.build --precision "$precision" --output "artifacts/engines/$precision"
-  python -m reuse_accel.benchmark --manifest "$manifest" --precision "$precision" \
-    --output "artifacts/results/torch-$precision"
   for mode in eager graph; do
     flags=()
     if [[ $mode == graph ]]; then flags+=(--cuda-graph); fi

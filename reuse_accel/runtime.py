@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 
-from .audio import AudioTransform
+from .audio import AudioTransform, stft_parameters
 from .model import configure, load_model
 
 
@@ -36,6 +36,20 @@ class Enhancer:
     def amp(self):
         return (nullcontext() if self.precision == "fp32" else
                 torch.autocast("cuda", dtype=self.dtype))
+
+    def maximum_batch(self, sample_rate, samples):
+        if self.backend == "torch":
+            return 8
+        fft, hop, _ = stft_parameters(sample_rate, self.transform.cfg)
+        frequencies, frames = fft // 2 + 1, samples // hop + 1
+        capacities = []
+        for index in range(self.encoder.engine.num_optimization_profiles):
+            minimum, _, maximum = self.encoder.engine.get_tensor_profile_shape("magnitude", index)
+            if minimum[1] <= frequencies <= maximum[1] and minimum[2] <= frames <= maximum[2]:
+                capacities.append(maximum[0])
+        if not capacities:
+            raise ValueError("Audio shape is outside the built TensorRT profiles")
+        return max(capacities)
 
     def core(self, mag, phase):
         if self.backend == "torch":

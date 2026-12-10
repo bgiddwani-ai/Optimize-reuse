@@ -1,5 +1,6 @@
 """TensorRT 10 execution using PyTorch-owned GPU memory and current CUDA stream."""
 from pathlib import Path
+from math import prod
 
 import torch
 
@@ -19,6 +20,7 @@ class Engine:
         self.inputs = [n for n in self.names if self.engine.get_tensor_mode(n) == trt.TensorIOMode.INPUT]
         self.outputs = [n for n in self.names if n not in self.inputs]
         self.signature = None
+        self.profile = 0
         self.buffers = {}
 
     def __call__(self, **inputs):
@@ -28,6 +30,24 @@ class Engine:
         if signature != self.signature:
             if torch.cuda.is_current_stream_capturing():
                 raise RuntimeError("Set TensorRT shapes and allocate buffers before graph capture")
+            compatible = []
+            for profile_index in range(self.engine.num_optimization_profiles):
+                volume = 0
+                for name in self.inputs:
+                    minimum, _, maximum = self.engine.get_tensor_profile_shape(name, profile_index)
+                    shape = tuple(inputs[name].shape)
+                    if not all(a <= b <= c for a, b, c in zip(minimum, shape, maximum)):
+                        break
+                    volume += prod(maximum)
+                else:
+                    compatible.append((volume, profile_index))
+            if not compatible:
+                raise ValueError(f"Input shapes outside all TensorRT profiles: {signature}")
+            profile_index = min(compatible)[1]
+            if profile_index != self.profile:
+                if not self.context.set_optimization_profile_async(profile_index, torch.cuda.current_stream().cuda_stream):
+                    raise RuntimeError("TensorRT profile switch failed")
+                self.profile = profile_index
             for name in self.inputs:
                 if not self.context.set_input_shape(name, tuple(inputs[name].shape)):
                     raise ValueError(f"Shape outside engine profile: {name} {inputs[name].shape}")
