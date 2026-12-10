@@ -1,0 +1,110 @@
+"""Export dynamic encoder/decoder ONNX graphs and build TensorRT 10.9 candidates."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import torch
+
+from . import MODEL_REVISION
+from .model import configure, load_model
+from .subgraphs import Encoder, Decoder
+
+
+def build_engine(onnx, plan, inputs, precision, workspace_gib):
+    import tensorrt as trt
+    if not trt.__version__.startswith("10.9."):
+        raise RuntimeError(f"Qualified builder API is TensorRT 10.9, found {trt.__version__}")
+    logger = trt.Logger(trt.Logger.INFO)
+    builder = trt.Builder(logger)
+    network = builder.create_network(0)
+    parser = trt.OnnxParser(network, logger)
+    if not parser.parse(Path(onnx).read_bytes()):
+        raise RuntimeError("\n".join(str(parser.get_error(i)) for i in range(parser.num_errors)))
+    config = builder.create_builder_config()
+    config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, workspace_gib << 30)
+    config.clear_flag(trt.BuilderFlag.TF32)
+    config.set_flag(trt.BuilderFlag.FP16 if precision == "fp16" else trt.BuilderFlag.BF16)
+    config.set_flag(trt.BuilderFlag.PREFER_PRECISION_CONSTRAINTS)
+    config.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
+    # InstanceNorm reduction accumulation stays FP32; convolution tactics may use half.
+    for index in range(network.num_layers):
+        layer = network.get_layer(index)
+        if layer.type == trt.LayerType.REDUCE:
+            layer.precision = trt.float32
+            for output in range(layer.num_outputs):
+                layer.set_output_type(output, trt.float32)
+    profile = builder.create_optimization_profile()
+    for name, shapes in inputs.items():
+        profile.set_shape(name, *shapes)
+    config.add_optimization_profile(profile)
+    serialized = builder.build_serialized_network(network, config)
+    if serialized is None:
+        raise RuntimeError(f"TensorRT build failed: {onnx}")
+    Path(plan).write_bytes(bytes(serialized))
+    runtime = trt.Runtime(logger)
+    engine = runtime.deserialize_cuda_engine(serialized)
+    inspector = engine.create_engine_inspector()
+    Path(str(plan) + ".layers.json").write_text(
+        inspector.get_engine_information(trt.LayerInformationFormat.JSON))
+
+
+def main():
+    p = argparse.ArgumentParser(__doc__)
+    p.add_argument("--snapshot", default="artifacts/upstream")
+    p.add_argument("--output", required=True)
+    p.add_argument("--precision", choices=["fp16", "bf16"], required=True)
+    p.add_argument("--max-batch", type=int, default=8)
+    p.add_argument("--max-seconds", type=int, default=10)
+    p.add_argument("--workspace-gib", type=int, default=4)
+    args = p.parse_args()
+    configure()
+    model, _ = load_model(args.snapshot)
+    out = Path(args.output)
+    out.mkdir(parents=True, exist_ok=True)
+    # All supported rates have roughly 200 STFT frames/sec, at most F=961.
+    frames = args.max_seconds * 201 + 4
+    encoder, decoder = Encoder(model).eval(), Decoder(model).eval()
+    mag = torch.rand(1, 321, 401, device="cuda")
+    pha = torch.zeros_like(mag)
+    with torch.inference_mode():
+        encoded = encoder(mag, pha)
+        torch.onnx.export(encoder, (mag, pha), str(out / "encoder.onnx"),
+                          input_names=["magnitude", "phase"], output_names=["encoded"],
+                          dynamic_axes={"magnitude": {0: "B", 1: "F", 2: "T"},
+                                        "phase": {0: "B", 1: "F", 2: "T"},
+                                        "encoded": {0: "B", 2: "T4", 3: "F2"}},
+                          opset_version=17, dynamo=False)
+        torch.onnx.export(decoder, (encoded,), str(out / "decoder.onnx"),
+                          input_names=["encoded"], output_names=["magnitude", "real", "imag"],
+                          dynamic_axes={"encoded": {0: "B", 2: "T4", 3: "F2"},
+                                        **{n: {0: "B", 2: "Tout", 3: "Fout"}
+                                           for n in ("magnitude", "real", "imag")}},
+                          opset_version=17, dynamo=False)
+    import onnx
+    for name in ("encoder", "decoder"):
+        onnx.checker.check_model(onnx.load(str(out / f"{name}.onnx")))
+    encoder_shapes = ((1, 161, 101), (1, 321, 401), (args.max_batch, 961, frames))
+    # Conv stride-4 shape is floor((T+2-1)/4)+1; F stride-2 is floor((F-1)/2)+1.
+    decoder_shapes = tuple((s[0], 64, (s[2] + 1) // 4 + 1, (s[1] - 1) // 2 + 1)
+                           for s in encoder_shapes)
+    build_engine(out / "encoder.onnx", out / "encoder.plan",
+                 {"magnitude": encoder_shapes, "phase": encoder_shapes},
+                 args.precision, args.workspace_gib)
+    build_engine(out / "decoder.onnx", out / "decoder.plan", {"encoded": decoder_shapes},
+                 args.precision, args.workspace_gib)
+    import tensorrt as trt
+    (out / "build.json").write_text(json.dumps({
+        "model_revision": MODEL_REVISION, "precision_permission": args.precision,
+        "scope": "TensorRT encoder/decoders; native Mamba CUDA; FP32 STFT/iSTFT",
+        "tensorrt": trt.__version__, "torch": torch.__version__, "cuda": torch.version.cuda,
+        "gpu": torch.cuda.get_device_name(), "capability": torch.cuda.get_device_capability(),
+        "encoder_profiles": encoder_shapes, "decoder_profiles": decoder_shapes,
+        "engine_sha256": {n: hashlib.sha256((out / n).read_bytes()).hexdigest()
+                          for n in ("encoder.plan", "decoder.plan")},
+        "validation": "built; waveform parity and performance not yet evaluated",
+    }, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

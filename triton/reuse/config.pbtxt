@@ -1,0 +1,11 @@
+name: "reuse"
+backend: "python"
+max_batch_size: 8
+input [
+  { name: "AUDIO" data_type: TYPE_FP32 dims: [ -1 ] },
+  { name: "SAMPLE_RATE" data_type: TYPE_INT32 dims: [ 1 ] }
+]
+output [ { name: "ENHANCED" data_type: TYPE_FP32 dims: [ -1 ] } ]
+instance_group [ { kind: KIND_GPU count: 1 gpus: [ 0 ] } ]
+dynamic_batching { preferred_batch_size: [ 2, 4, 8 ] max_queue_delay_microseconds: 1000 }
+parameters { key: "FORCE_CPU_ONLY_INPUT_TENSORS" value: { string_value: "yes" } }

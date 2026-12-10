@@ -1,0 +1,12 @@
+{
+  "status": "gpu_validation_in_progress",
+  "model_downloaded": true,
+  "model_revision": "31f82f2efad1095034492f236e8dac9239ba713b",
+  "cpu_conversion_tests": {"passed": 5, "failed": 0},
+  "gpu_hardware": "NVIDIA L4, 23034 MiB",
+  "container_build": "in_progress",
+  "gpu_benchmarks": "pending",
+  "quality_delta": "pending",
+  "speedup": null,
+  "deployment_scope": "candidate hybrid TensorRT encoder/decoders plus original Mamba CUDA kernels"
+}
