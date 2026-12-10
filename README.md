@@ -11,6 +11,11 @@ saved engine layer reports for the selected TensorRT tactics. This is a hybrid
 implementation, not a claim that selective scan has been converted to TensorRT.
 Optional CUDA graphs reduce host launch overhead for exact repeated shapes.
 
+An additional [offline batch and full-audio CUDA graph experiment](docs/OFFLINE.md)
+targets 16 kHz, 1–10 second clips. Its CPU checks pass; GPU performance and
+full-model quality validation are pending. It is separate from the measured
+qualification below.
+
 The recorded NVIDIA L4 qualification is complete: **26 configurations, 5,160
 measured requests, and 584 passing paired quality checks**. Eager FP16 produced
 nonfinite audio and was rejected. The strict BF16 candidate retains FP32
