@@ -23,6 +23,10 @@ class Engine:
         self.profile = 0
         self.buffers = {}
 
+    def dtype(self, name):
+        return {self.trt.float32: torch.float32, self.trt.float16: torch.float16,
+                self.trt.bfloat16: torch.bfloat16}[self.engine.get_tensor_dtype(name)]
+
     def __call__(self, **inputs):
         if set(inputs) != set(self.inputs):
             raise ValueError(f"Expected {self.inputs}, got {list(inputs)}")
@@ -56,14 +60,12 @@ class Engine:
                 shape = tuple(self.context.get_tensor_shape(name))
                 if min(shape) < 0:
                     raise RuntimeError(f"Unresolved TensorRT output: {name}: {shape}")
-                dtype = self.engine.get_tensor_dtype(name)
-                if dtype != self.trt.float32:
-                    raise RuntimeError(f"Expected FP32 engine boundary, got {dtype}")
-                self.buffers[name] = torch.empty(shape, dtype=torch.float32, device=inputs[self.inputs[0]].device)
+                self.buffers[name] = torch.empty(shape, dtype=self.dtype(name), device=inputs[self.inputs[0]].device)
             self.signature = signature
-        for name, tensor in {**inputs, **self.buffers}.items():
-            if not tensor.is_cuda or not tensor.is_contiguous() or tensor.dtype != torch.float32:
-                raise ValueError(f"TensorRT binding must be contiguous CUDA FP32: {name}")
+        prepared = {name: tensor.to(self.dtype(name)).contiguous() for name, tensor in inputs.items()}
+        for name, tensor in {**prepared, **self.buffers}.items():
+            if not tensor.is_cuda or not tensor.is_contiguous():
+                raise ValueError(f"TensorRT binding must be contiguous CUDA: {name}")
             self.context.set_tensor_address(name, tensor.data_ptr())
         if not self.context.execute_async_v3(torch.cuda.current_stream().cuda_stream):
             raise RuntimeError("TensorRT execution failed")

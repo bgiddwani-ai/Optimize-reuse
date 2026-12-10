@@ -4,10 +4,17 @@ set -euo pipefail
 image=${REUSE_IMAGE:-reuse-opt:dev}
 root=$(pwd)
 precision=${1:?Usage: qualify_triton.sh fp16_or_bf16}
+if [[ -n ${REUSE_ENGINE_VARIANT:-} ]]; then
+  engine_variant=$REUSE_ENGINE_VARIANT
+elif [[ -f artifacts/selected-variant.txt ]]; then
+  read -r engine_variant < artifacts/selected-variant.txt
+else
+  engine_variant=$precision
+fi
 case "$precision" in fp16|bf16) ;; *) exit 2;; esac
 mkdir -p artifacts/logs
 # Prepare a fixed-shape load set and its exact local FP32 reference subset.
-docker run --rm -i -v "$root:/workspace" "$image" python - "$precision" <<'PY'
+docker run --rm -i -v "$root:/workspace" "$image" python - "$engine_variant" <<'PY'
 import json
 from pathlib import Path
 import sys
@@ -27,13 +34,13 @@ for r in refs: r['output']='../reference/'+r['output']
 PY
 cleanup() { docker stop reuse-server >/dev/null 2>&1 || true; }
 trap cleanup EXIT
-for mode in torch-fp32 "hybrid-$precision"; do
+for mode in torch-fp32 "torch-$precision" "hybrid-$precision"; do
   backend=${mode%-*}
   dtype=${mode##*-}
   docker run -d --rm --gpus all --shm-size=2g --name reuse-server \
     -p 127.0.0.1:8000:8000 -v "$root:/workspace" \
     -e REUSE_BACKEND="$backend" -e REUSE_PRECISION="$dtype" \
-    -e REUSE_ENGINES="/workspace/artifacts/engines/$dtype" \
+    -e REUSE_ENGINES="/workspace/artifacts/engines/$engine_variant" \
     -e REUSE_CUDA_GRAPH=0 "$image" bash scripts/serve.sh >/dev/null
   ready=0
   for attempt in $(seq 1 90); do
@@ -45,7 +52,7 @@ for mode in torch-fp32 "hybrid-$precision"; do
     destination="artifacts/results/triton-$mode-c$concurrency"
     docker run --rm --network host -v "$root:/workspace" "$image" \
       python -m reuse_accel.client_benchmark --manifest data/eval/serving.jsonl \
-      --concurrency "$concurrency" --request-repeats 16 --backend "$backend" \
+      --concurrency "$concurrency" --request-repeats 8 --backend "$backend" \
       --precision "$dtype" --output "$destination" \
       > "artifacts/logs/triton-$mode-c$concurrency.log" 2>&1
     docker run --rm -v "$root:/workspace" "$image" python -m reuse_accel.quality \

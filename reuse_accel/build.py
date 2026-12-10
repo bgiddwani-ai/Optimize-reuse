@@ -8,7 +8,7 @@ import torch
 
 from . import MODEL_REVISION
 from .model import configure, load_model
-from .subgraphs import Encoder, Decoder
+from .subgraphs import Encoder, Decoder, set_convolution_precision
 
 
 def build_engine(onnx, plan, profiles, precision, workspace_gib):
@@ -58,6 +58,8 @@ def main():
     p.add_argument("--max-batch", type=int, default=8)
     p.add_argument("--max-seconds", type=int, default=10)
     p.add_argument("--workspace-gib", type=int, default=4)
+    p.add_argument("--explicit-half", action="store_true",
+                   help="Export explicit half convolution activations with FP32 norm statistics")
     args = p.parse_args()
     configure()
     model, _ = load_model(args.snapshot)
@@ -66,6 +68,10 @@ def main():
     # All supported rates have roughly 200 STFT frames/sec, at most F=961.
     frames = args.max_seconds * 201 + 4
     encoder, decoder = Encoder(model).eval(), Decoder(model).eval()
+    if args.explicit_half:
+        dtype = torch.bfloat16 if args.precision == "bf16" else torch.float16
+        set_convolution_precision(encoder, dtype)
+        set_convolution_precision(decoder, dtype)
     mag = torch.rand(1, 321, 401, device="cuda")
     pha = torch.zeros_like(mag)
     with torch.inference_mode():
@@ -100,6 +106,7 @@ def main():
     import tensorrt as trt
     (out / "build.json").write_text(json.dumps({
         "model_revision": MODEL_REVISION, "precision_permission": args.precision,
+        "activation_mode": "explicit_half" if args.explicit_half else "mixed_permission",
         "scope": "TensorRT encoder/decoders; native Mamba CUDA; FP32 STFT/iSTFT",
         "tensorrt": trt.__version__, "torch": torch.__version__, "cuda": torch.version.cuda,
         "gpu": torch.cuda.get_device_name(), "capability": torch.cuda.get_device_capability(),

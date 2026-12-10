@@ -35,6 +35,14 @@ def exportable(module):
     return module
 
 
+def set_convolution_precision(module, dtype):
+    """Use half activations while retaining FP32 normalization affine/statistics."""
+    for child in module.modules():
+        if isinstance(child, (nn.Conv2d, nn.PReLU)):
+            child.to(dtype=dtype)
+    return module
+
+
 class Encoder(nn.Module):
     def __init__(self, model):
         super().__init__()
@@ -42,7 +50,8 @@ class Encoder(nn.Module):
 
     def forward(self, magnitude, phase):
         x = torch.stack((magnitude.transpose(1, 2), phase.transpose(1, 2)), dim=1)
-        return self.encoder(functional.pad(x, (0, 2, 0, 2)))
+        x = functional.pad(x, (0, 2, 0, 2))
+        return self.encoder(x.to(self.encoder.dense_conv_1[0].weight.dtype))
 
 
 class Decoder(nn.Module):

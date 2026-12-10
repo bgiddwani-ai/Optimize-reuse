@@ -26,6 +26,19 @@ the NVIDIA images and build cache. Baseline images use CUDA 12.8 and TensorRT
 10.9; consult their driver compatibility requirements. Build engines on the
 target GPU. The reference model requires a CUDA device.
 
+## Reproduce the full experiment
+
+```bash
+bash scripts/run_all.sh
+```
+
+This builds the container, downloads the pinned model, prepares 72 paired clips,
+runs three local trials across precisions and TensorRT activation modes, selects
+the fastest quality-passing eager TensorRT candidate, and compares Triton FP32,
+eager BF16, and hybrid BF16 at concurrency 1/4/8/16/32. Each serving point uses
+64 requests per trial and three trials. Raw results stay in `artifacts/results`;
+tables and plots are written to `reports`. The commands below run individual steps.
+
 ## Build and download
 
 ```bash
@@ -62,6 +75,8 @@ docker run --rm --gpus all -v "$PWD:/workspace" reuse-opt:latest \
 
 This uses separate LibriSpeech test-clean speakers and seeded additive white
 Gaussian noise. It downloads the original OpenSLR archive and records its hash.
+The source recordings are 16 kHz; the 8/48 kHz cases use deterministic resampling.
+Native full-band 48 kHz fidelity requires a separate native-rate evaluation.
 It is not an URGENT, multilingual, clipping, packet-loss, or reverberation
 evaluation. Use a representative paired dataset for those claims.
 
@@ -80,6 +95,12 @@ one. A separate profile allows batches up to eight at up to 16 kHz / 5 seconds.
 The server splits larger scheduled batches when the selected profile requires it.
 Longer audio needs separately evaluated chunking or larger
 profiles; this repository does not silently change long-audio semantics.
+
+`scripts/qualify_explicit_bf16.sh` adds explicit BF16 convolution activations while
+keeping normalization statistics and affine parameters in FP32.
+`python -m reuse_accel.select` records the measured candidate selection and
+engine hashes. FP16 modes that produce nonfinite output are rejected before
+conversion rather than included in speed comparisons.
 
 `benchmark.py` accepts `--batch-size 1`, `4`, or `8` for a batch sweep. Three
 trials are run by default. Timed steady-state local inference includes H2D,

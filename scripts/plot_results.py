@@ -39,7 +39,13 @@ def main():
     for axis in axes:
         axis.grid(axis="y", color="#dddddd", linewidth=0.7)
         axis.set_ylim(bottom=0)
-    figure.suptitle("RE-USE · NVIDIA L4 · matched inputs · median of recorded trials", fontsize=14)
+    environment = Path(args.summary).parent / "environment.json"
+    hardware = "GPU"
+    if environment.exists():
+        devices = json.loads(environment.read_text()).get("gpus", [])
+        if devices:
+            hardware = devices[0]["name"]
+    figure.suptitle(f"RE-USE · {hardware} · matched inputs · median of recorded trials", fontsize=14)
     figure.savefig(args.output + ".png", dpi=200)
     figure.savefig(args.output + ".svg")
 
