@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "expected_configurations": 26,
+  "completed": [
+    {
+      "configuration": "reference",
+      "measured_requests": 216,
+      "quality_clips": 0,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "torch-bf16",
+      "measured_requests": 216,
+      "quality_clips": 72,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "hybrid-bf16-eager",
+      "measured_requests": 216,
+      "quality_clips": 72,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "hybrid-bf16-graph",
+      "measured_requests": 216,
+      "quality_clips": 72,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "hybrid-bf16-explicit-eager",
+      "measured_requests": 216,
+      "quality_clips": 72,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "hybrid-bf16-explicit-graph",
+      "measured_requests": 216,
+      "quality_clips": 72,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "hybrid-bf16-strict-eager",
+      "measured_requests": 216,
+      "quality_clips": 72,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-torch-fp32-c1",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-torch-fp32-c4",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-torch-fp32-c8",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 8
+    },
+    {
+      "configuration": "triton-torch-fp32-c16",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 8
+    },
+    {
+      "configuration": "triton-torch-fp32-c32",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 8
+    },
+    {
+      "configuration": "triton-torch-bf16-c1",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-torch-bf16-c4",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 2
+    },
+    {
+      "configuration": "triton-torch-bf16-c8",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 1
+    },
+    {
+      "configuration": "triton-torch-bf16-c16",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 8
+    },
+    {
+      "configuration": "triton-torch-bf16-c32",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 8
+    },
+    {
+      "configuration": "triton-hybrid-bf16-c1",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-hybrid-bf16-c4",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 4
+    },
+    {
+      "configuration": "triton-hybrid-bf16-c8",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 3
+    },
+    {
+      "configuration": "triton-hybrid-bf16-c16",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 3
+    },
+    {
+      "configuration": "triton-hybrid-bf16-c32",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 4
+    },
+    {
+      "configuration": "triton-torch-bf16-batch1-c32",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-hybrid-bf16-batch1-c32",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-hybrid-bf16-strict-batch1-c1",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    },
+    {
+      "configuration": "triton-hybrid-bf16-strict-batch1-c32",
+      "measured_requests": 192,
+      "quality_clips": 8,
+      "inputs_with_multiple_output_hashes": 0
+    }
+  ],
+  "failures": [],
+  "quality_scope": "First saved output per unique input/configuration; all load responses checked finite and length-matched at runtime"
+}

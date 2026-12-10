@@ -11,6 +11,8 @@
   https://docs.nvidia.com/deeplearning/triton-inference-server/release-notes/rel-25-03.html
 - TensorRT Python execution API:
   https://docs.nvidia.com/deeplearning/tensorrt/10.9.0/inference-library/python-api-docs.html
+- TensorRT precision constraints:
+  https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/precision-control.html
 - Triton model configuration:
   https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html
 

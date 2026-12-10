@@ -41,6 +41,15 @@ Local RTFx includes transfers and audio transforms; Triton RTFx includes HTTP an
 | hybrid-bf16-graph | 48000 | 1.0 | 1 |  | 2.858 | 350.414 | 352.625 | 1.249x |  |  |
 | hybrid-bf16-graph | 48000 | 5.0 | 1 |  | 3.861 | 1296.767 | 1300.196 | 1.452x |  |  |
 | hybrid-bf16-graph | 48000 | 10.0 | 1 |  | 3.944 | 2533.751 | 2543.584 | 1.490x |  |  |
+| hybrid-bf16-strict-eager | 8000 | 1.0 | 1 |  | 8.487 | 117.173 | 122.068 | 0.889x |  |  |
+| hybrid-bf16-strict-eager | 8000 | 5.0 | 1 |  | 21.146 | 235.825 | 241.652 | 1.246x |  |  |
+| hybrid-bf16-strict-eager | 8000 | 10.0 | 1 |  | 21.148 | 472.697 | 475.327 | 1.271x |  |  |
+| hybrid-bf16-strict-eager | 16000 | 1.0 | 1 |  | 7.864 | 126.834 | 130.603 | 1.162x |  |  |
+| hybrid-bf16-strict-eager | 16000 | 5.0 | 1 |  | 11.226 | 445.152 | 447.408 | 1.334x |  |  |
+| hybrid-bf16-strict-eager | 16000 | 10.0 | 1 |  | 10.618 | 941.203 | 945.795 | 1.342x |  |  |
+| hybrid-bf16-strict-eager | 48000 | 1.0 | 1 |  | 2.959 | 338.039 | 339.568 | 1.293x |  |  |
+| hybrid-bf16-strict-eager | 48000 | 5.0 | 1 |  | 3.755 | 1330.107 | 1337.877 | 1.412x |  |  |
+| hybrid-bf16-strict-eager | 48000 | 10.0 | 1 |  | 3.831 | 2610.547 | 2615.934 | 1.447x |  |  |
 | reference | 8000 | 1.0 | 1 |  | 9.544 | 102.878 | 114.422 | 1.000x |  |  |
 | reference | 8000 | 5.0 | 1 |  | 16.978 | 294.094 | 296.466 | 1.000x |  |  |
 | reference | 8000 | 10.0 | 1 |  | 16.636 | 601.213 | 608.212 | 1.000x |  |  |
@@ -59,6 +68,32 @@ Local RTFx includes transfers and audio transforms; Triton RTFx includes HTTP an
 | torch-bf16 | 48000 | 1.0 | 1 |  | 3.049 | 327.495 | 330.946 | 1.333x |  |  |
 | torch-bf16 | 48000 | 5.0 | 1 |  | 4.171 | 1198.781 | 1201.810 | 1.568x |  |  |
 | torch-bf16 | 48000 | 10.0 | 1 |  | 4.217 | 2372.690 | 2379.325 | 1.593x |  |  |
+| triton-hybrid-bf16-batch1-c32 |  |  |  | 32 | 10.801 | 14735.950 | 14891.509 |  | 1.620x | 1.00 |
+| triton-hybrid-bf16-c1 |  |  |  | 1 | 10.764 | 463.712 | 474.827 |  | 1.327x | 1.00 |
+| triton-hybrid-bf16-c16 |  |  |  | 16 | 9.812 | 8117.263 | 11451.121 |  | 1.438x | 5.82 |
+| triton-hybrid-bf16-c32 |  |  |  | 32 | 9.810 | 15286.315 | 17257.603 |  | 1.472x | 6.40 |
+| triton-hybrid-bf16-c4 |  |  |  | 4 | 10.128 | 1963.506 | 2032.838 |  | 1.356x | 2.00 |
+| triton-hybrid-bf16-c8 |  |  |  | 8 | 9.856 | 4055.090 | 4091.575 |  | 1.378x | 4.00 |
+| triton-hybrid-bf16-strict-batch1-c1 |  |  |  | 1 | 11.175 | 446.769 | 454.603 |  | 1.377x | 1.00 |
+| triton-hybrid-bf16-strict-batch1-c32 |  |  |  | 32 | 11.231 | 14124.119 | 14301.655 |  | 1.685x | 1.00 |
+| triton-torch-bf16-batch1-c32 |  |  |  | 32 | 11.575 | 13756.199 | 13882.162 |  | 1.736x | 1.00 |
+| triton-torch-bf16-c1 |  |  |  | 1 | 11.523 | 432.619 | 441.496 |  | 1.420x | 1.00 |
+| triton-torch-bf16-c16 |  |  |  | 16 | 10.454 | 7602.792 | 10699.329 |  | 1.532x | 5.82 |
+| triton-torch-bf16-c32 |  |  |  | 32 | 10.443 | 14377.037 | 16197.304 |  | 1.567x | 6.40 |
+| triton-torch-bf16-c4 |  |  |  | 4 | 10.884 | 1836.525 | 1852.245 |  | 1.457x | 2.00 |
+| triton-torch-bf16-c8 |  |  |  | 8 | 10.521 | 3800.364 | 3833.078 |  | 1.471x | 4.00 |
+| triton-torch-fp32-c1 |  |  |  | 1 | 8.114 | 616.865 | 640.372 |  | 1.000x | 1.00 |
+| triton-torch-fp32-c16 |  |  |  | 16 | 6.825 | 11424.435 | 16569.774 |  | 1.000x | 5.82 |
+| triton-torch-fp32-c32 |  |  |  | 32 | 6.666 | 21702.771 | 26214.005 |  | 1.000x | 6.40 |
+| triton-torch-fp32-c4 |  |  |  | 4 | 7.472 | 2686.645 | 2708.897 |  | 1.000x | 2.00 |
+| triton-torch-fp32-c8 |  |  |  | 8 | 7.153 | 5598.539 | 5626.019 |  | 1.000x | 4.00 |
+
+Controlled scheduler comparison: same backend, precision, inputs, concurrency, and request count.
+
+| Configuration | Max-batch-8 RTFx | Max-batch-1 RTFx | Speedup |
+|---|---:|---:|---:|
+| triton-hybrid-bf16-batch1-c32 | 9.810 | 10.801 | 1.101x |
+| triton-torch-bf16-batch1-c32 | 10.443 | 11.575 | 1.108x |
 
 Quality deltas are candidate minus eager FP32. Gates are provisional engineering thresholds.
 
@@ -68,4 +103,24 @@ Quality deltas are candidate minus eager FP32. Gates are provisional engineering
 | quality-bf16-explicit-eager | 72 | 0 | 36.014 | -0.000034 | -0.001590 |
 | quality-bf16-explicit-graph | 72 | 0 | 36.014 | -0.000034 | -0.001590 |
 | quality-bf16-graph | 72 | 0 | 37.294 | -0.000035 | -0.001486 |
+| quality-bf16-strict-eager | 72 | 0 | 37.044 | -0.000027 | -0.001316 |
 | quality-torch-bf16 | 72 | 0 | 42.723 | -0.000007 | 0.000682 |
+| quality-triton-hybrid-bf16-batch1-c32 | 8 | 0 | 42.704 | -0.000031 | -0.002393 |
+| quality-triton-hybrid-bf16-c1 | 8 | 0 | 42.704 | -0.000031 | -0.002393 |
+| quality-triton-hybrid-bf16-c16 | 8 | 0 | 41.996 | -0.000037 | -0.001303 |
+| quality-triton-hybrid-bf16-c32 | 8 | 0 | 41.996 | -0.000049 | -0.000926 |
+| quality-triton-hybrid-bf16-c4 | 8 | 0 | 41.996 | -0.000034 | -0.000808 |
+| quality-triton-hybrid-bf16-c8 | 8 | 0 | 41.996 | -0.000037 | -0.001303 |
+| quality-triton-hybrid-bf16-strict-batch1-c1 | 8 | 0 | 40.730 | -0.000019 | -0.000838 |
+| quality-triton-hybrid-bf16-strict-batch1-c32 | 8 | 0 | 40.730 | -0.000019 | -0.000838 |
+| quality-triton-torch-bf16-batch1-c32 | 8 | 0 | 45.667 | 0.000015 | 0.000976 |
+| quality-triton-torch-bf16-c1 | 8 | 0 | 45.667 | 0.000015 | 0.000976 |
+| quality-triton-torch-bf16-c16 | 8 | 0 | 45.695 | 0.000016 | 0.000888 |
+| quality-triton-torch-bf16-c32 | 8 | 0 | 45.695 | 0.000015 | 0.000884 |
+| quality-triton-torch-bf16-c4 | 8 | 0 | 45.667 | 0.000015 | 0.000977 |
+| quality-triton-torch-bf16-c8 | 8 | 0 | 45.667 | 0.000015 | 0.000978 |
+| quality-triton-torch-fp32-c1 | 8 | 0 | 222.400 | 0.000000 | 0.000000 |
+| quality-triton-torch-fp32-c16 | 8 | 0 | 127.415 | -0.000000 | -0.000004 |
+| quality-triton-torch-fp32-c32 | 8 | 0 | 127.687 | -0.000000 | 0.000002 |
+| quality-triton-torch-fp32-c4 | 8 | 0 | 222.400 | 0.000000 | 0.000000 |
+| quality-triton-torch-fp32-c8 | 8 | 0 | 127.415 | -0.000000 | -0.000004 |

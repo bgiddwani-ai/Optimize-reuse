@@ -16,10 +16,12 @@ def aggregate(summary):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--artifacts", default="artifacts")
+    parser.add_argument("--include-strict", action="store_true")
     args = parser.parse_args()
     root = Path(args.artifacts)
     candidates = []
-    for variant in ("bf16", "bf16-explicit"):
+    for variant in (("bf16", "bf16-explicit", "bf16-strict") if args.include_strict
+                    else ("bf16", "bf16-explicit")):
         quality_path = root / f"results/quality-{variant}-eager.json"
         summary_path = root / f"results/hybrid-{variant}-eager/summary.json"
         if not quality_path.exists() or not summary_path.exists():
@@ -34,6 +36,11 @@ def main():
               "selection": "maximum aggregate eager local RTFx among all-quality-pass TensorRT candidates",
               "cuda_graph": False, "candidates": candidates,
               "build": json.loads((root / f"engines/{variant}/build.json").read_text())}
+    selected_quality = json.loads((root / f"results/quality-{variant}-eager.json").read_text())
+    result["qualification"] = {"passed": selected_quality["passed"],
+        "paired_clips": len(selected_quality["rows"]),
+        "quality_report": f"results/quality-{variant}-eager.json",
+        "benchmark_report": f"results/hybrid-{variant}-eager/summary.json"}
     native = root / "results/torch-bf16/summary.json"
     if native.exists():
         result["eager_bf16_aggregate_rtfx"] = aggregate(json.loads(native.read_text()))

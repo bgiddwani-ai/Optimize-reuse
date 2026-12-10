@@ -1,8 +1,22 @@
 {
   "engine_variant": "bf16-explicit",
   "aggregate_local_rtfx": 7.385724395873676,
-  "selection": "best measured aggregate local eager RTFx among all-quality-pass TensorRT candidates",
+  "selection": "maximum aggregate eager local RTFx among all-quality-pass TensorRT candidates",
   "cuda_graph": false,
+  "candidates": [
+    [
+      7.338737668579613,
+      "bf16"
+    ],
+    [
+      7.385724395873676,
+      "bf16-explicit"
+    ],
+    [
+      7.251659412702083,
+      "bf16-strict"
+    ]
+  ],
   "build": {
     "model_revision": "31f82f2efad1095034492f236e8dac9239ba713b",
     "precision_permission": "bf16",
@@ -100,14 +114,12 @@
     },
     "validation": "built; waveform parity and performance not yet evaluated"
   },
-  "candidates": [
-    [
-      7.338737668579613,
-      "bf16"
-    ],
-    [
-      7.385724395873676,
-      "bf16-explicit"
-    ]
-  ]
+  "qualification": {
+    "passed": true,
+    "paired_clips": 72,
+    "quality_report": "results/quality-bf16-explicit-eager.json",
+    "benchmark_report": "results/hybrid-bf16-explicit-eager/summary.json"
+  },
+  "eager_bf16_aggregate_rtfx": 7.836347827626168,
+  "faster_than_eager_bf16": false
 }

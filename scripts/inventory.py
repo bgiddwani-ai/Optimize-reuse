@@ -1,6 +1,7 @@
 """Write portable hardware/software evidence without hostnames or cloud metadata."""
 import importlib.metadata
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -11,6 +12,8 @@ import causal_conv1d
 root = Path("artifacts")
 root.mkdir(exist_ok=True)
 result = {"torch": torch.__version__, "cuda": torch.version.cuda,
+          "cpu_count": os.cpu_count(),
+          "system_memory_bytes": os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
           "gpus": [{"name": torch.cuda.get_device_name(i),
                     "capability": torch.cuda.get_device_capability(i),
                     "memory_bytes": torch.cuda.get_device_properties(i).total_memory}

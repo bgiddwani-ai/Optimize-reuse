@@ -15,7 +15,7 @@ class TritonPythonModel:
             os.getenv("REUSE_SNAPSHOT", "/workspace/artifacts/upstream"),
             os.getenv("REUSE_BACKEND", "hybrid"),
             os.getenv("REUSE_PRECISION", "bf16"),
-            os.getenv("REUSE_ENGINES", "/workspace/artifacts/engines/bf16"),
+            os.getenv("REUSE_ENGINES", "/workspace/artifacts/engines/bf16-strict"),
             os.getenv("REUSE_CUDA_GRAPH", "0") == "1")
 
     def execute(self, requests):

@@ -341,5 +341,8 @@
     "jaraco.text": "3.12.1",
     "inflect": "7.3.1"
   },
-  "gpu_state": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], power.limit [W]\nNVIDIA L4, 595.112.07, 23034 MiB, 3 MiB, 0 %, 72.00 W\n"
+  "gpu_state": "name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%], power.limit [W]\nNVIDIA L4, 595.112.07, 23034 MiB, 3 MiB, 0 %, 72.00 W\n",
+  "cpu_count": 4,
+  "system_memory_bytes": 16767119360,
+  "python": "3.12.3"
 }

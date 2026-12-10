@@ -1,0 +1,267 @@
+{
+  "configuration": {
+    "url": "localhost:8000",
+    "manifest": "data/eval/serving.jsonl",
+    "concurrency": 8,
+    "repeat": 3,
+    "request_repeats": 8,
+    "warmup": 8,
+    "precision": "bf16",
+    "backend": "hybrid",
+    "output": "artifacts/results/triton-hybrid-bf16-c8"
+  },
+  "results": [
+    {
+      "trial": 0,
+      "concurrency": 8,
+      "requests": 64,
+      "elapsed_seconds": 32.73053139800322,
+      "audio_seconds": 320.0,
+      "rtfx": 9.776804296538922,
+      "p50_ms": 4086.1763269967923,
+      "p95_ms": 4112.945154949193,
+      "p99_ms": 4118.931982611539
+    },
+    {
+      "trial": 1,
+      "concurrency": 8,
+      "requests": 64,
+      "elapsed_seconds": 32.46884919399599,
+      "audio_seconds": 320.0,
+      "rtfx": 9.85560030440417,
+      "p50_ms": 4055.0902194991068,
+      "p95_ms": 4085.2716680969024,
+      "p99_ms": 4091.575079931499
+    },
+    {
+      "trial": 2,
+      "concurrency": 8,
+      "requests": 64,
+      "elapsed_seconds": 32.12767076000455,
+      "audio_seconds": 320.0,
+      "rtfx": 9.960261432906774,
+      "p50_ms": 4010.424203497678,
+      "p95_ms": 4043.6519884977315,
+      "p99_ms": 4045.3985735079914
+    }
+  ],
+  "scope": "HTTP serialization, network, queue, model, and response; disk IO excluded",
+  "stats_before": {
+    "model_stats": [
+      {
+        "name": "reuse",
+        "version": "1",
+        "last_inference": 1796881060940,
+        "inference_count": 408,
+        "execution_count": 312,
+        "inference_stats": {
+          "success": {
+            "count": 408,
+            "ns": 473323371939
+          },
+          "fail": {
+            "count": 0,
+            "ns": 0
+          },
+          "queue": {
+            "count": 408,
+            "ns": 149864867303
+          },
+          "compute_input": {
+            "count": 408,
+            "ns": 76585541
+          },
+          "compute_infer": {
+            "count": 408,
+            "ns": 323273195394
+          },
+          "compute_output": {
+            "count": 408,
+            "ns": 106172469
+          },
+          "cache_hit": {
+            "count": 0,
+            "ns": 0
+          },
+          "cache_miss": {
+            "count": 0,
+            "ns": 0
+          }
+        },
+        "response_stats": {},
+        "batch_stats": [
+          {
+            "batch_size": 1,
+            "compute_input": {
+              "count": 248,
+              "ns": 28309055
+            },
+            "compute_infer": {
+              "count": 248,
+              "ns": 115268666308
+            },
+            "compute_output": {
+              "count": 248,
+              "ns": 46643155
+            }
+          },
+          {
+            "batch_size": 2,
+            "compute_input": {
+              "count": 32,
+              "ns": 8222118
+            },
+            "compute_infer": {
+              "count": 32,
+              "ns": 31557632983
+            },
+            "compute_output": {
+              "count": 32,
+              "ns": 10623598
+            }
+          },
+          {
+            "batch_size": 3,
+            "compute_input": {
+              "count": 32,
+              "ns": 10610750
+            },
+            "compute_infer": {
+              "count": 32,
+              "ns": 48296421040
+            },
+            "compute_output": {
+              "count": 32,
+              "ns": 12760706
+            }
+          }
+        ],
+        "memory_usage": []
+      }
+    ]
+  },
+  "stats_after": {
+    "model_stats": [
+      {
+        "name": "reuse",
+        "version": "1",
+        "last_inference": 1796881158387,
+        "inference_count": 600,
+        "execution_count": 360,
+        "inference_stats": {
+          "success": {
+            "count": 600,
+            "ns": 1235462557891
+          },
+          "fail": {
+            "count": 0,
+            "ns": 0
+          },
+          "queue": {
+            "count": 600,
+            "ns": 338390707041
+          },
+          "compute_input": {
+            "count": 600,
+            "ns": 196133640
+          },
+          "compute_infer": {
+            "count": 600,
+            "ns": 896605390082
+          },
+          "compute_output": {
+            "count": 600,
+            "ns": 265585091
+          },
+          "cache_hit": {
+            "count": 0,
+            "ns": 0
+          },
+          "cache_miss": {
+            "count": 0,
+            "ns": 0
+          }
+        },
+        "response_stats": {},
+        "batch_stats": [
+          {
+            "batch_size": 1,
+            "compute_input": {
+              "count": 264,
+              "ns": 32565498
+            },
+            "compute_infer": {
+              "count": 264,
+              "ns": 122647988972
+            },
+            "compute_output": {
+              "count": 264,
+              "ns": 49516651
+            }
+          },
+          {
+            "batch_size": 2,
+            "compute_input": {
+              "count": 40,
+              "ns": 11142773
+            },
+            "compute_infer": {
+              "count": 40,
+              "ns": 39225720084
+            },
+            "compute_output": {
+              "count": 40,
+              "ns": 12897313
+            }
+          },
+          {
+            "batch_size": 3,
+            "compute_input": {
+              "count": 32,
+              "ns": 10610750
+            },
+            "compute_infer": {
+              "count": 32,
+              "ns": 48296421040
+            },
+            "compute_output": {
+              "count": 32,
+              "ns": 12760706
+            }
+          },
+          {
+            "batch_size": 6,
+            "compute_input": {
+              "count": 8,
+              "ns": 4563043
+            },
+            "compute_infer": {
+              "count": 8,
+              "ns": 24418626972
+            },
+            "compute_output": {
+              "count": 8,
+              "ns": 5293460
+            }
+          },
+          {
+            "batch_size": 7,
+            "compute_input": {
+              "count": 16,
+              "ns": 11724584
+            },
+            "compute_infer": {
+              "count": 16,
+              "ns": 57729276570
+            },
+            "compute_output": {
+              "count": 16,
+              "ns": 17175848
+            }
+          }
+        ],
+        "memory_usage": []
+      }
+    ]
+  }
+}

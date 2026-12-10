@@ -11,12 +11,34 @@ saved engine layer reports for the selected TensorRT tactics. This is a hybrid
 implementation, not a claim that selective scan has been converted to TensorRT.
 Optional CUDA graphs reduce host launch overhead for exact repeated shapes.
 
-Current validation and measured results are recorded in `reports/`. Do not infer
-a speedup or quality pass from the presence of build/benchmark code.
+The recorded NVIDIA L4 qualification is complete: **26 configurations, 5,160
+measured requests, and 584 passing paired quality checks**. Eager FP16 produced
+nonfinite audio and was rejected. The strict BF16 candidate retains FP32
+normalization/STFT/iSTFT and native Mamba kernels, with inspected BF16 TensorRT
+convolution tactics.
 
-On the recorded evaluation, **eager FP16 autocast produced nonfinite output and
-was rejected**. Eager BF16 passed all 72 paired checks. BF16 is the serving
-default; TensorRT and serving qualification status are recorded separately.
+Measured Triton HTTP results below use 16 kHz, five-second clips at concurrency
+one; values are medians across three trials of 64 requests.
+
+| Backend | RTFx | Speedup vs FP32 | p50 ms |
+|---|---:|---:|---:|
+| PyTorch FP32 | 8.114 | 1.000x | 616.9 |
+| PyTorch BF16 | 11.523 | 1.420x | 432.6 |
+| TensorRT permissive hybrid | 10.764 | 1.327x | 463.7 |
+| TensorRT strict BF16 hybrid | 11.175 | 1.377x | 446.8 |
+
+Native BF16 remained faster than TensorRT on this workload. Batch-one dispatch
+improved concurrency-32 throughput by 10.8% for native BF16 and 10.1% for the
+permissive TensorRT candidate. The strict candidate reached 11.231 RTFx at C32.
+
+The fastest aggregate TensorRT candidate across all local shapes was
+`bf16-explicit`, which permits FP32 convolution widening. Use **`bf16-strict`**
+when BF16 convolution tactics are required; the serving example below selects it
+explicitly. Automatic aggregate selection and a precision requirement are
+separate choices. See [the benchmark report](reports/BENCHMARK.md),
+[all measured rows](reports/RESULTS.md), and [the precision audit](reports/engine_precision.json).
+
+![Measured RE-USE performance](reports/performance.png)
 
 ## Requirements
 
@@ -36,7 +58,15 @@ This builds the container, downloads the pinned model, prepares 72 paired clips,
 runs three local trials across precisions and TensorRT activation modes, selects
 the fastest quality-passing eager TensorRT candidate, and compares Triton FP32,
 eager BF16, and hybrid BF16 at concurrency 1/4/8/16/32. Each serving point uses
-64 requests per trial and three trials. Raw results stay in `artifacts/results`;
+64 requests per trial and three trials. Two additional BF16 runs at concurrency
+32 compare batch-one dispatch with the dynamic batching limit of eight.
+It then builds a separate engine requiring BF16 convolution tactics, runs its
+72-clip local matrix and batch-one Triton tests at concurrency 1/32, and makes the
+final eager TensorRT selection across all qualified candidates. The original
+15-point matrix retains its initially selected engine for a controlled comparison.
+Previous results, logs, and reports are archived under `artifacts/history` before
+a full rerun; a host lock prevents overlapping full workflows.
+Raw results stay in `artifacts/results`;
 tables and plots are written to `reports`. The commands below run individual steps.
 
 ## Build and download
@@ -98,6 +128,10 @@ profiles; this repository does not silently change long-audio semantics.
 
 `scripts/qualify_explicit_bf16.sh` adds explicit BF16 convolution activations while
 keeping normalization statistics and affine parameters in FP32.
+These are export types: the weakly typed builder can widen convolution tactics
+to FP32. `reports/engine_precision.json` records actual inspector formats and
+BF16 tactic names. `--force-convolutions` requires half convolution tactics
+under TensorRT precision constraints, and fails if they are unavailable.
 `python -m reuse_accel.select` records the measured candidate selection and
 engine hashes. FP16 modes that produce nonfinite output are rejected before
 conversion rather than included in speed comparisons.
@@ -118,7 +152,9 @@ present a concurrency gain as a single-request latency gain.
 docker run --rm --gpus all --shm-size=2g --name reuse-server \
   -p 127.0.0.1:8000:8000 -p 127.0.0.1:8001:8001 -p 127.0.0.1:8002:8002 \
   -v "$PWD:/workspace" -e REUSE_PRECISION=bf16 \
-  -e REUSE_BACKEND=hybrid -e REUSE_ENGINES=/workspace/artifacts/engines/bf16 \
+  -e REUSE_BACKEND=hybrid \
+  -e REUSE_ENGINES=/workspace/artifacts/engines/bf16-strict \
+  -e REUSE_MAX_BATCH=1 \
   -e REUSE_CUDA_GRAPH=0 reuse-opt:latest bash scripts/serve.sh
 ```
 
@@ -128,6 +164,10 @@ Different sample rates are partitioned inside `execute`. Outputs retain each
 input's sample rate and sample count. `REUSE_CUDA_GRAPH=1` enables a bounded
 single-shape graph cache; varied batch shapes may recapture and increase latency.
 Benchmark both settings under the actual traffic mix before enabling it.
+`REUSE_MAX_BATCH=1` selects a separate batch-one scheduler configuration;
+`REUSE_MAX_BATCH=8` is the original dynamic batching configuration. The controlled
+follow-up in `scripts/qualify_serial.sh` measures both BF16 backends at concurrency
+32 with batch-one dispatch, retaining the original sweep for comparison.
 
 ```bash
 for c in 1 4 8 16 32; do
@@ -150,7 +190,8 @@ Enhance one mono file through the server:
 python -m reuse_accel.enhance noisy.wav enhanced.wav --url localhost:8000
 ```
 
-Omit `--url` inside the GPU container to run the selected local TensorRT candidate.
+Omit `--url` inside the GPU container to run the aggregate-selected local candidate.
+Add `--engines artifacts/engines/bf16-strict` for required BF16 convolutions.
 The WAV client preserves sample rate and sample count and saves float32 output.
 
 ## Delta gates
@@ -183,6 +224,9 @@ git diff --check
 CPU tests compare the exported subgraph math and frontend against the pinned
 upstream source at all seven supported sample rates. GPU engine parity,
 end-to-end quality, and measured throughput require the actual target GPU.
+`python -m reuse_accel.verify --include-serial --include-strict` requires all 26 configurations,
+complete trial/input coverage, matching input hashes, and every paired quality
+gate. It writes `reports/acceptance.json` and fails on incomplete evidence.
 
 ## Licenses and sources
 

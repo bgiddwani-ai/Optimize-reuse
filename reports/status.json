@@ -1,24 +1,19 @@
 {
-  "status": "gpu_validation_in_progress",
-  "model_downloaded": true,
+  "status": "qualification_complete",
   "model_revision": "31f82f2efad1095034492f236e8dac9239ba713b",
-  "cpu_conversion_tests": {
-    "passed": 5,
-    "failed": 0
-  },
-  "gpu_hardware": "NVIDIA L4, 23034 MiB",
   "container_build": "passed",
-  "gpu_benchmarks": "All six local configurations complete; Triton serving matrix in progress",
-  "quality_delta": "All five local candidates passed all 72 paired checks",
-  "speedup": {
-    "scope": "local 16kHz 5-second batch one",
-    "selected_hybrid_vs_fp32": 1.283797754144139,
-    "eager_bf16_vs_fp32": 1.3601925019309609
-  },
-  "deployment_scope": "candidate hybrid TensorRT encoder/decoders plus original Mamba CUDA kernels",
-  "fp16_status": "rejected: eager autocast produced nonfinite output",
-  "reference_16khz_5s": {
-    "rtfx": 8.416,
-    "p50_ms": 596.242
-  }
+  "gpu": "NVIDIA L4",
+  "configurations_passed": 26,
+  "local_configurations": 7,
+  "triton_points": 19,
+  "measured_requests": 5160,
+  "paired_quality_checks": 584,
+  "quality_failed_clips": 0,
+  "fp16": "rejected: nonfinite output",
+  "strict_bf16_convolution_engine": "bf16-strict",
+  "aggregate_fastest_tensorRT_variant": "bf16-explicit",
+  "scope": "TensorRT convolutional encoder/decoders; native Mamba CUDA; FP32 normalization and STFT/iSTFT",
+  "validation": "reports/acceptance.json",
+  "single_command_clean_room_replay": "not separately run; stages executed and measured",
+  "updated_utc": "2026-12-10T06:05:14.316133+00:00"
 }

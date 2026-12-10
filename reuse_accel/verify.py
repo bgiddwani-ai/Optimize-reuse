@@ -10,6 +10,7 @@ def main():
     parser.add_argument("--results", default="artifacts/results")
     parser.add_argument("--output", default="reports/acceptance.json")
     parser.add_argument("--include-serial", action="store_true")
+    parser.add_argument("--include-strict", action="store_true")
     args = parser.parse_args()
     root = Path(args.results)
     failures, completed = [], []
@@ -19,6 +20,9 @@ def main():
         ("torch-fp32", "torch-bf16", "hybrid-bf16") for c in (1, 4, 8, 16, 32)]
     if args.include_serial:
         serving += [f"triton-{backend}-bf16-batch1-c32" for backend in ("torch", "hybrid")]
+    if args.include_strict:
+        local += ["hybrid-bf16-strict-eager"]
+        serving += [f"triton-hybrid-bf16-strict-batch1-c{c}" for c in (1, 32)]
     reference = {}
     ref_path = root / "reference/requests.jsonl"
     if ref_path.exists():
@@ -72,6 +76,18 @@ def main():
               "quality_scope": "First saved output per unique input/configuration; all load responses checked finite and length-matched at runtime"}
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    parity = {}
+    for variant in ("bf16", "bf16-explicit"):
+        hashes = []
+        for mode in ("eager", "graph"):
+            path = root / f"hybrid-{variant}-{mode}/requests.jsonl"
+            hashes.append({r["id"]: r["output_float32_sha256"] for r in
+                map(json.loads, path.read_text().splitlines()) if r["trial"] == 0} if path.exists() else {})
+        if all(hashes):
+            eager, graph = hashes
+            parity[variant] = {"input_count": len(eager), "matching_ids": eager.keys() == graph.keys(),
+                              "bitwise_equal_outputs": sum(v == graph.get(k) for k, v in eager.items())}
+    (output.parent / "graph_parity.json").write_text(json.dumps(parity, indent=2) + "\n")
     output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"passed": result["passed"], "completed": len(completed), "failures": failures}, indent=2))
     if failures:

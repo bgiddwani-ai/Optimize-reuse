@@ -16,6 +16,7 @@ for source, target in (
     ("artifacts/environment.json", "environment.json"),
     ("artifacts/container.json", "container.json"),
     ("artifacts/selection.json", "selected_configuration.json"),
+    ("artifacts/triton_matrix_selection.json", "triton_matrix_selection.json"),
     ("artifacts/upstream/snapshot.json", "model_snapshot.json"),
     ("data/eval/provenance.json", "dataset_provenance.json"),
     ("data/eval/manifest.jsonl", "dataset_manifest.jsonl"),

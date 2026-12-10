@@ -1,0 +1,80 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 25.03 (build 148941828)
+PyTorch Version 2.7.0a0+7c8ec84
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+Warning: '--strict-model-config' has been deprecated! Please use '--disable-auto-complete-config' instead.
+I1210 05:34:02.222224 1 pinned_memory_manager.cc:277] "Pinned memory pool is created at '0x74c110000000' with size 268435456"
+I1210 05:34:02.225596 1 cuda_memory_manager.cc:107] "CUDA memory pool is created on device 0 with size 67108864"
+I1210 05:34:02.232501 1 model_lifecycle.cc:473] "loading: reuse:1"
+I1210 05:34:02.238372 1 python_be.cc:1840] "Forcing CPU only input tensors."
+I1210 05:34:02.238695 1 python_be.cc:2249] "TRITONBACKEND_ModelInstanceInitialize: reuse_0_0 (GPU device 0)"
+I1210 05:34:09.842892 1 model_lifecycle.cc:849] "successfully loaded 'reuse'"
+I1210 05:34:09.843045 1 server.cc:604] 
++------------------+------+
+| Repository Agent | Path |
++------------------+------+
++------------------+------+
+
+I1210 05:34:09.843110 1 server.cc:631] 
++---------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Backend | Path                                                  | Config                                                                                                                                                         |
++---------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| python  | /opt/tritonserver/backends/python/libtriton_python.so | {"cmdline":{"auto-complete-config":"false","backend-directory":"/opt/tritonserver/backends","min-compute-capability":"6.000000","default-max-batch-size":"4"}} |
++---------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1210 05:34:09.843176 1 server.cc:674] 
++-------+---------+--------+
+| Model | Version | Status |
++-------+---------+--------+
+| reuse | 1       | READY  |
++-------+---------+--------+
+
+I1210 05:34:09.875683 1 metrics.cc:890] "Collecting metrics for GPU 0: NVIDIA L4"
+I1210 05:34:09.882127 1 metrics.cc:783] "Collecting CPU metrics"
+I1210 05:34:09.882302 1 tritonserver.cc:2598] 
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Option                           | Value                                                                                                                                                                                                           |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| server_id                        | triton                                                                                                                                                                                                          |
+| server_version                   | 2.56.0                                                                                                                                                                                                          |
+| server_extensions                | classification sequence model_repository model_repository(unload_dependents) schedule_policy model_configuration system_shared_memory cuda_shared_memory binary_tensor_data parameters statistics trace logging |
+| model_repository_path[0]         | /workspace/triton                                                                                                                                                                                               |
+| model_control_mode               | MODE_NONE                                                                                                                                                                                                       |
+| strict_model_config              | 1                                                                                                                                                                                                               |
+| model_config_name                |                                                                                                                                                                                                                 |
+| rate_limit                       | OFF                                                                                                                                                                                                             |
+| pinned_memory_pool_byte_size     | 268435456                                                                                                                                                                                                       |
+| cuda_memory_pool_byte_size{0}    | 67108864                                                                                                                                                                                                        |
+| min_supported_compute_capability | 6.0                                                                                                                                                                                                             |
+| strict_readiness                 | 1                                                                                                                                                                                                               |
+| exit_timeout                     | 30                                                                                                                                                                                                              |
+| cache_enabled                    | 0                                                                                                                                                                                                               |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1210 05:34:09.884464 1 grpc_server.cc:2560] "Started GRPCInferenceService at 0.0.0.0:8001"
+I1210 05:34:09.884888 1 http_server.cc:4755] "Started HTTPService at 0.0.0.0:8000"
+I1210 05:34:09.926361 1 http_server.cc:358] "Started Metrics Service at 0.0.0.0:8002"

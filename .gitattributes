@@ -1,0 +1,3 @@
+# Preserve generated SVG formatting and original log bytes for evidence hashes.
+reports/*.svg -whitespace
+reports/raw/logs/*.log -whitespace

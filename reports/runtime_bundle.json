@@ -1,0 +1,6 @@
+{
+  "path": "artifacts/runtime-artifacts.tar.gz",
+  "sha256": "478c24f88e349f061917d462b8504e0d4aa0917d330b8a008fa959346ea80a85",
+  "bytes": 391241215,
+  "contents": "all three TensorRT engine variants, raw predictions, paired evaluation clips and runtime evidence; upstream model snapshot downloaded separately"
+}

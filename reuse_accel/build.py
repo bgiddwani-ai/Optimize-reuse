@@ -11,7 +11,7 @@ from .model import configure, load_model
 from .subgraphs import Encoder, Decoder, set_convolution_precision
 
 
-def build_engine(onnx, plan, profiles, precision, workspace_gib):
+def build_engine(onnx, plan, profiles, precision, workspace_gib, force_convolutions=False):
     import tensorrt as trt
     if not trt.__version__.startswith("10.9."):
         raise RuntimeError(f"Qualified builder API is TensorRT 10.9, found {trt.__version__}")
@@ -25,7 +25,8 @@ def build_engine(onnx, plan, profiles, precision, workspace_gib):
     config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, workspace_gib << 30)
     config.clear_flag(trt.BuilderFlag.TF32)
     config.set_flag(trt.BuilderFlag.FP16 if precision == "fp16" else trt.BuilderFlag.BF16)
-    config.set_flag(trt.BuilderFlag.PREFER_PRECISION_CONSTRAINTS)
+    config.set_flag(trt.BuilderFlag.OBEY_PRECISION_CONSTRAINTS if force_convolutions
+                    else trt.BuilderFlag.PREFER_PRECISION_CONSTRAINTS)
     config.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
     # InstanceNorm reduction accumulation stays FP32; convolution tactics may use half.
     for index in range(network.num_layers):
@@ -34,6 +35,11 @@ def build_engine(onnx, plan, profiles, precision, workspace_gib):
             layer.precision = trt.float32
             for output in range(layer.num_outputs):
                 layer.set_output_type(output, trt.float32)
+        if force_convolutions and layer.type in (trt.LayerType.CONVOLUTION, trt.LayerType.DECONVOLUTION):
+            dtype = trt.bfloat16 if precision == "bf16" else trt.float16
+            layer.precision = dtype
+            for output in range(layer.num_outputs):
+                layer.set_output_type(output, dtype)
     for inputs in profiles:
         profile = builder.create_optimization_profile()
         for name, shapes in inputs.items():
@@ -60,6 +66,8 @@ def main():
     p.add_argument("--workspace-gib", type=int, default=4)
     p.add_argument("--explicit-half", action="store_true",
                    help="Export explicit half convolution activations with FP32 norm statistics")
+    p.add_argument("--force-convolutions", action="store_true",
+                   help="Require half convolution tactics, failing rather than widening to FP32")
     args = p.parse_args()
     configure()
     model, _ = load_model(args.snapshot)
@@ -100,13 +108,14 @@ def main():
                             for s in profile) for profile in encoder_shapes]
     build_engine(out / "encoder.onnx", out / "encoder.plan",
                  [{"magnitude": shapes, "phase": shapes} for shapes in encoder_shapes],
-                 args.precision, args.workspace_gib)
+                 args.precision, args.workspace_gib, args.force_convolutions)
     build_engine(out / "decoder.onnx", out / "decoder.plan", [{"encoded": s} for s in decoder_shapes],
-                 args.precision, args.workspace_gib)
+                 args.precision, args.workspace_gib, args.force_convolutions)
     import tensorrt as trt
     (out / "build.json").write_text(json.dumps({
         "model_revision": MODEL_REVISION, "precision_permission": args.precision,
         "activation_mode": "explicit_half" if args.explicit_half else "mixed_permission",
+        "convolution_precision_required": args.force_convolutions,
         "scope": "TensorRT encoder/decoders; native Mamba CUDA; FP32 STFT/iSTFT",
         "tensorrt": trt.__version__, "torch": torch.__version__, "cuda": torch.version.cuda,
         "gpu": torch.cuda.get_device_name(), "capability": torch.cuda.get_device_capability(),

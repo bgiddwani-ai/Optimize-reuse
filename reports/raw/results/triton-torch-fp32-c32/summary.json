@@ -1,0 +1,372 @@
+{
+  "configuration": {
+    "url": "localhost:8000",
+    "manifest": "data/eval/serving.jsonl",
+    "concurrency": 32,
+    "repeat": 3,
+    "request_repeats": 8,
+    "warmup": 8,
+    "precision": "fp32",
+    "backend": "torch",
+    "output": "artifacts/results/triton-torch-fp32-c32"
+  },
+  "results": [
+    {
+      "trial": 0,
+      "concurrency": 32,
+      "requests": 64,
+      "elapsed_seconds": 48.19682027100498,
+      "audio_seconds": 320.0,
+      "rtfx": 6.639442149931845,
+      "p50_ms": 21509.12359100039,
+      "p95_ms": 25044.961246696766,
+      "p99_ms": 27655.46164202875
+    },
+    {
+      "trial": 1,
+      "concurrency": 32,
+      "requests": 64,
+      "elapsed_seconds": 48.004176257993095,
+      "audio_seconds": 320.0,
+      "rtfx": 6.666086681296137,
+      "p50_ms": 21702.770549498382,
+      "p95_ms": 26207.169870249345,
+      "p99_ms": 26214.004959139565
+    },
+    {
+      "trial": 2,
+      "concurrency": 32,
+      "requests": 64,
+      "elapsed_seconds": 47.95162127799995,
+      "audio_seconds": 320.0,
+      "rtfx": 6.673392712725962,
+      "p50_ms": 21805.472857500718,
+      "p95_ms": 26062.656461952793,
+      "p99_ms": 26081.868513643494
+    }
+  ],
+  "scope": "HTTP serialization, network, queue, model, and response; disk IO excluded",
+  "stats_before": {
+    "model_stats": [
+      {
+        "name": "reuse",
+        "version": "1",
+        "last_inference": 1796880179269,
+        "inference_count": 808,
+        "execution_count": 409,
+        "inference_stats": {
+          "success": {
+            "count": 808,
+            "ns": 3769455960227
+          },
+          "fail": {
+            "count": 0,
+            "ns": 0
+          },
+          "queue": {
+            "count": 808,
+            "ns": 1556545848228
+          },
+          "compute_input": {
+            "count": 808,
+            "ns": 396388039
+          },
+          "compute_infer": {
+            "count": 808,
+            "ns": 2212061579929
+          },
+          "compute_output": {
+            "count": 808,
+            "ns": 444589191
+          },
+          "cache_hit": {
+            "count": 0,
+            "ns": 0
+          },
+          "cache_miss": {
+            "count": 0,
+            "ns": 0
+          }
+        },
+        "response_stats": {},
+        "batch_stats": [
+          {
+            "batch_size": 1,
+            "compute_input": {
+              "count": 282,
+              "ns": 34913899
+            },
+            "compute_infer": {
+              "count": 282,
+              "ns": 173921152880
+            },
+            "compute_output": {
+              "count": 282,
+              "ns": 52471993
+            }
+          },
+          {
+            "batch_size": 2,
+            "compute_input": {
+              "count": 45,
+              "ns": 11818145
+            },
+            "compute_infer": {
+              "count": 45,
+              "ns": 59403563852
+            },
+            "compute_output": {
+              "count": 45,
+              "ns": 14335297
+            }
+          },
+          {
+            "batch_size": 3,
+            "compute_input": {
+              "count": 34,
+              "ns": 11529362
+            },
+            "compute_infer": {
+              "count": 34,
+              "ns": 69550444952
+            },
+            "compute_output": {
+              "count": 34,
+              "ns": 13343541
+            }
+          },
+          {
+            "batch_size": 5,
+            "compute_input": {
+              "count": 2,
+              "ns": 1210161
+            },
+            "compute_infer": {
+              "count": 2,
+              "ns": 6963968350
+            },
+            "compute_output": {
+              "count": 2,
+              "ns": 1914059
+            }
+          },
+          {
+            "batch_size": 6,
+            "compute_input": {
+              "count": 13,
+              "ns": 10004702
+            },
+            "compute_infer": {
+              "count": 13,
+              "ns": 53694497729
+            },
+            "compute_output": {
+              "count": 13,
+              "ns": 9629281
+            }
+          },
+          {
+            "batch_size": 7,
+            "compute_input": {
+              "count": 18,
+              "ns": 14115333
+            },
+            "compute_infer": {
+              "count": 18,
+              "ns": 89455267507
+            },
+            "compute_output": {
+              "count": 18,
+              "ns": 18076256
+            }
+          },
+          {
+            "batch_size": 8,
+            "compute_input": {
+              "count": 15,
+              "ns": 17295427
+            },
+            "compute_infer": {
+              "count": 15,
+              "ns": 90938532977
+            },
+            "compute_output": {
+              "count": 15,
+              "ns": 16192026
+            }
+          }
+        ],
+        "memory_usage": []
+      }
+    ]
+  },
+  "stats_after": {
+    "model_stats": [
+      {
+        "name": "reuse",
+        "version": "1",
+        "last_inference": 1796880323560,
+        "inference_count": 1000,
+        "execution_count": 439,
+        "inference_stats": {
+          "success": {
+            "count": 1000,
+            "ns": 7485944877311
+          },
+          "fail": {
+            "count": 0,
+            "ns": 0
+          },
+          "queue": {
+            "count": 1000,
+            "ns": 4191357761722
+          },
+          "compute_input": {
+            "count": 1000,
+            "ns": 603724344
+          },
+          "compute_infer": {
+            "count": 1000,
+            "ns": 3293323280152
+          },
+          "compute_output": {
+            "count": 1000,
+            "ns": 649832190
+          },
+          "cache_hit": {
+            "count": 0,
+            "ns": 0
+          },
+          "cache_miss": {
+            "count": 0,
+            "ns": 0
+          }
+        },
+        "response_stats": {},
+        "batch_stats": [
+          {
+            "batch_size": 1,
+            "compute_input": {
+              "count": 285,
+              "ns": 35648711
+            },
+            "compute_infer": {
+              "count": 285,
+              "ns": 175824276191
+            },
+            "compute_output": {
+              "count": 285,
+              "ns": 53003940
+            }
+          },
+          {
+            "batch_size": 2,
+            "compute_input": {
+              "count": 47,
+              "ns": 12220139
+            },
+            "compute_infer": {
+              "count": 47,
+              "ns": 62020169717
+            },
+            "compute_output": {
+              "count": 47,
+              "ns": 14875614
+            }
+          },
+          {
+            "batch_size": 3,
+            "compute_input": {
+              "count": 35,
+              "ns": 11857334
+            },
+            "compute_infer": {
+              "count": 35,
+              "ns": 71590024520
+            },
+            "compute_output": {
+              "count": 35,
+              "ns": 13654300
+            }
+          },
+          {
+            "batch_size": 4,
+            "compute_input": {
+              "count": 1,
+              "ns": 383407
+            },
+            "compute_infer": {
+              "count": 1,
+              "ns": 2776991978
+            },
+            "compute_output": {
+              "count": 1,
+              "ns": 506519
+            }
+          },
+          {
+            "batch_size": 5,
+            "compute_input": {
+              "count": 4,
+              "ns": 2647742
+            },
+            "compute_infer": {
+              "count": 4,
+              "ns": 13801672868
+            },
+            "compute_output": {
+              "count": 4,
+              "ns": 3004248
+            }
+          },
+          {
+            "batch_size": 6,
+            "compute_input": {
+              "count": 13,
+              "ns": 10004702
+            },
+            "compute_infer": {
+              "count": 13,
+              "ns": 53694497729
+            },
+            "compute_output": {
+              "count": 13,
+              "ns": 9629281
+            }
+          },
+          {
+            "batch_size": 7,
+            "compute_input": {
+              "count": 18,
+              "ns": 14115333
+            },
+            "compute_infer": {
+              "count": 18,
+              "ns": 89455267507
+            },
+            "compute_output": {
+              "count": 18,
+              "ns": 18076256
+            }
+          },
+          {
+            "batch_size": 8,
+            "compute_input": {
+              "count": 36,
+              "ns": 41806934
+            },
+            "compute_infer": {
+              "count": 36,
+              "ns": 218777299974
+            },
+            "compute_output": {
+              "count": 36,
+              "ns": 40594666
+            }
+          }
+        ],
+        "memory_usage": []
+      }
+    ]
+  }
+}

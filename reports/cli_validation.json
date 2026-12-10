@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "input_id": "6930-75918-0005-16000-5s-0dB",
+  "sample_rate": 16000,
+  "samples": 80000,
+  "subtype": "FLOAT",
+  "output_float32_sha256": "7a1960690a3d9df49541ed2e66da5a9f7f18ce7ac8e5c397ca81b87f871fc346",
+  "versus_qualified_output": {
+    "rmse": 0.0,
+    "relative_rmse": 0.0,
+    "max_abs_error": 0.0,
+    "output_snr_db": 222.37864226254626
+  }
+}

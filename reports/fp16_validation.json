@@ -1,0 +1,16 @@
+{
+  "input_id": "6930-75918-0005-8000-1s-0dB",
+  "precision": "fp16",
+  "backend": "torch",
+  "input_shape": [
+    1,
+    8000
+  ],
+  "output_shape": [
+    1,
+    8000
+  ],
+  "nonfinite_samples": 8000,
+  "finite": false,
+  "scope": "One deterministic diagnostic input; see original failed full-matrix warmup log"
+}

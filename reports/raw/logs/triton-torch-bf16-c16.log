@@ -1,0 +1,67 @@
+
+=============
+== PyTorch ==
+=============
+
+NVIDIA Release 25.03 (build 148941828)
+PyTorch Version 2.7.0a0+7c8ec84
+Container image Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Copyright (c) 2014-2024 Facebook Inc.
+Copyright (c) 2011-2014 Idiap Research Institute (Ronan Collobert)
+Copyright (c) 2012-2014 Deepmind Technologies    (Koray Kavukcuoglu)
+Copyright (c) 2011-2012 NEC Laboratories America (Koray Kavukcuoglu)
+Copyright (c) 2011-2013 NYU                      (Clement Farabet)
+Copyright (c) 2006-2010 NEC Laboratories America (Ronan Collobert, Leon Bottou, Iain Melvin, Jason Weston)
+Copyright (c) 2006      Idiap Research Institute (Samy Bengio)
+Copyright (c) 2001-2004 Idiap Research Institute (Ronan Collobert, Samy Bengio, Johnny Mariethoz)
+Copyright (c) 2015      Google Inc.
+Copyright (c) 2015      Yangqing Jia
+Copyright (c) 2013-2016 The Caffe contributors
+All rights reserved.
+
+Various files include modifications (c) NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+GOVERNING TERMS: The software and materials are governed by the NVIDIA Software License Agreement
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
+and the Product-Specific Terms for NVIDIA AI Products
+(found at https://www.nvidia.com/en-us/agreements/enterprise-software/product-specific-terms-for-ai-products/).
+
+NOTE: The SHMEM allocation limit is set to the default of 64MB.  This may be
+   insufficient for PyTorch.  NVIDIA recommends the use of the following flags:
+   docker run --gpus all --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 ...
+
+[
+  {
+    "trial": 0,
+    "concurrency": 16,
+    "requests": 64,
+    "elapsed_seconds": 30.817549387997133,
+    "audio_seconds": 320.0,
+    "rtfx": 10.383693913203693,
+    "p50_ms": 7643.437983500917,
+    "p95_ms": 9146.023612099816,
+    "p99_ms": 10805.351428920038
+  },
+  {
+    "trial": 1,
+    "concurrency": 16,
+    "requests": 64,
+    "elapsed_seconds": 30.60953458899894,
+    "audio_seconds": 320.0,
+    "rtfx": 10.454258919539663,
+    "p50_ms": 7602.791867000633,
+    "p95_ms": 10428.745987701399,
+    "p99_ms": 10594.172597493452
+  },
+  {
+    "trial": 2,
+    "concurrency": 16,
+    "requests": 64,
+    "elapsed_seconds": 30.448272232002637,
+    "audio_seconds": 320.0,
+    "rtfx": 10.509627527031377,
+    "p50_ms": 7559.081686002173,
+    "p95_ms": 9057.480606399258,
+    "p99_ms": 10699.328807805794
+  }
+]

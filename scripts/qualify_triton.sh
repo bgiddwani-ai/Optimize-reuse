@@ -20,10 +20,12 @@ docker run --rm -v "$root:/workspace" "$image" \
 docker run --rm -i -v "$root:/workspace" "$image" python - "$engine_variant" <<'PY'
 import json
 from pathlib import Path
+import shutil
 import sys
 quality=json.loads(Path(f'artifacts/results/quality-{sys.argv[1]}-eager.json').read_text())
 if not quality['passed'] or quality['clean_reference_count'] == 0:
     raise ValueError('Selected candidate has not passed the clean-reference qualification gate')
+shutil.copy2('artifacts/selection.json', 'artifacts/triton_matrix_selection.json')
 p=Path('data/eval/manifest.jsonl')
 rows=[json.loads(s) for s in p.read_text().splitlines()]
 rows=[r for r in rows if '-16000-5s-' in r['id']]
