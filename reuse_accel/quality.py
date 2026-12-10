@@ -55,6 +55,9 @@ def load_predictions(path):
     for row in rows:
         if row["trial"] != 0:
             continue
+        # Repeated load requests have the same unique first-pass output artifact.
+        if "request_index" in row and row["id"] in predictions:
+            continue
         if row["id"] in predictions:
             raise ValueError(f"Duplicate prediction {row['id']}")
         predictions[row["id"]] = (row, root / row["output"])
@@ -97,20 +100,26 @@ def main():
                         "candidate_si_sdr_db": si_sdr(clean, cand)})
             row["delta_si_sdr_db"] = row["candidate_si_sdr_db"] - row["reference_si_sdr_db"]
             if args.perceptual:
-                ref_quality, cand_quality = perceptual(clean, ref, rate), perceptual(clean, cand, rate)
-                for key in ref_quality:
-                    row["reference_" + key] = ref_quality[key]
-                    row["candidate_" + key] = cand_quality[key]
-                    row["delta_" + key] = cand_quality[key] - ref_quality[key]
-                row["passed"] &= row["delta_stoi"] >= -args.max_stoi_drop
-                row["passed"] &= row["delta_pesq"] >= -args.max_pesq_drop
+                try:
+                    ref_quality, cand_quality = perceptual(clean, ref, rate), perceptual(clean, cand, rate)
+                    for key in ref_quality:
+                        row["reference_" + key] = ref_quality[key]
+                        row["candidate_" + key] = cand_quality[key]
+                        row["delta_" + key] = cand_quality[key] - ref_quality[key]
+                    row["passed"] &= row["delta_stoi"] >= -args.max_stoi_drop
+                    row["passed"] &= row["delta_pesq"] >= -args.max_pesq_drop
+                except Exception as error:
+                    row["metric_error"] = str(error)
+                    row["passed"] = False
         rows.append(row)
+    numeric = {k for row in rows for k, value in row.items()
+               if isinstance(value, (int, float)) and not isinstance(value, bool)}
     result = {"direction": "candidate minus eager FP32; positive quality delta is better",
               "gates": vars(args), "passed": all(r["passed"] for r in rows),
               "clean_reference_count": sum("delta_si_sdr_db" in r for r in rows),
               "perceptual_evaluated": args.perceptual,
-              "means": {k: float(np.mean([r[k] for r in rows if k in r]))
-                        for k in rows[0] if k not in ("id", "passed")}, "rows": rows}
+              "means": {k: float(np.mean([r[k] for r in rows if k in r])) for k in sorted(numeric)},
+              "rows": rows}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "rows"}, indent=2))

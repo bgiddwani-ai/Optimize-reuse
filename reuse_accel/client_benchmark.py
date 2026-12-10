@@ -1,5 +1,6 @@
 """HTTP Triton benchmark: queue-inclusive latency, bounded concurrency, saved waveforms."""
 import argparse
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
@@ -18,14 +19,17 @@ def main():
     p.add_argument("--manifest", required=True)
     p.add_argument("--concurrency", type=int, default=1)
     p.add_argument("--repeat", type=int, default=3)
+    p.add_argument("--request-repeats", type=int, default=1,
+                   help="Repeat the manifest within each trial to sustain the requested concurrency")
     p.add_argument("--warmup", type=int, default=8)
     p.add_argument("--precision", choices=["fp32", "fp16", "bf16"], required=True)
     p.add_argument("--backend", choices=["torch", "hybrid"], required=True)
     p.add_argument("--output", required=True)
     args = p.parse_args()
-    if min(args.concurrency, args.repeat, args.warmup) < 1:
+    if min(args.concurrency, args.repeat, args.warmup, args.request_repeats) < 1:
         p.error("concurrency, repeat, and warmup must be positive")
     rows = read_manifest(args.manifest)
+    work = rows * args.request_repeats
     # Read once outside timed requests; HTTP serialization and network remain timed.
     audio = {r["id"]: read_audio(r["noisy"])[0][None, :] for r in rows}
     out = Path(args.output)
@@ -58,19 +62,21 @@ def main():
     for trial in range(args.repeat):
         with ThreadPoolExecutor(max_workers=args.concurrency) as executor:
             start = time.perf_counter()
-            results = list(executor.map(request, rows))
+            results = list(executor.map(request, work))
             wall = time.perf_counter() - start
         # Disk output is outside timed wall interval.
-        for row, (seconds, output) in zip(rows, results):
+        for request_index, (row, (seconds, output)) in enumerate(zip(work, results)):
             name = "audio/" + output_name(row["id"])
-            if trial == 0:
+            if trial == 0 and request_index < len(rows):
                 np.save(out / name, output)
             records.append({**row, "trial": trial, "latency_ms": seconds * 1000,
+                            "request_index": request_index,
+                            "output_float32_sha256": hashlib.sha256(output.tobytes()).hexdigest(),
                             "output": name, "backend": args.backend, "precision": args.precision,
                             "concurrency": args.concurrency})
         latency = [s * 1000 for s, _ in results]
-        total_audio = sum(r["duration"] for r in rows)
-        summaries.append({"trial": trial, "concurrency": args.concurrency, "requests": len(rows),
+        total_audio = sum(r["duration"] for r in work)
+        summaries.append({"trial": trial, "concurrency": args.concurrency, "requests": len(work),
                           "elapsed_seconds": wall, "audio_seconds": total_audio,
                           "rtfx": total_audio / wall,
                           **{f"p{q}_ms": float(np.percentile(latency, q)) for q in (50, 95, 99)}})

@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 
 import torch
+import mamba_ssm
+import causal_conv1d
 
 root = Path("artifacts")
 root.mkdir(exist_ok=True)

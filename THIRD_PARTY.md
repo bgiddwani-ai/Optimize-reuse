@@ -3,7 +3,7 @@
 - Model/source: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE,
   revision `31f82f2efad1095034492f236e8dac9239ba713b`, OpenMDW-1.1.
 - Mamba 2.2.5: https://github.com/state-spaces/mamba/tree/v2.2.5, Apache-2.0.
-- causal-conv1d 1.5.0.post8: https://github.com/Dao-AILab/causal-conv1d/tree/v1.5.0.post8,
+- causal-conv1d 1.5.2: https://github.com/Dao-AILab/causal-conv1d/tree/v1.5.2,
   BSD-3-Clause.
 - LibriSpeech test-clean: https://www.openslr.org/12/, CC-BY-4.0.
   Panayotov et al., *LibriSpeech: An ASR corpus based on public domain audio books*, 2015.

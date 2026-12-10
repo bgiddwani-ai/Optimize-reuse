@@ -1,5 +1,6 @@
 """Serial matched local benchmark with wall time and CUDA core time reported separately."""
 import argparse
+import hashlib
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -79,6 +80,7 @@ def main():
                     records.append({**row, "trial": trial, "batch_size": len(batch),
                                     "latency_ms": seconds * 1000,
                                     "core_ms": core_seconds * 1000, "output": output,
+                                    "output_float32_sha256": hashlib.sha256(y[index].tobytes()).hexdigest(),
                                     "backend": args.backend, "precision": args.precision,
                                     "cuda_graph": args.cuda_graph})
             summaries.append({"trial": trial, "sample_rate": rate,
