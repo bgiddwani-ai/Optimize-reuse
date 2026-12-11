@@ -1,51 +1,54 @@
 {
-  "scope": "Exact measured shapes only; descriptive selection, not an automatic runtime policy",
-  "variable_length_recommendation": {
-    "backend": "torch",
-    "precision": "bf16",
-    "graph": "none",
-    "batch_size": 1,
-    "warmup": 0,
-    "trials": 1,
-    "cudnn_benchmark": false,
-    "fused_bidirectional": false
-  },
   "fixed_shapes": [
     {
+      "path": "performant",
+      "configuration": "torch-bf16-audio-fused-tuned-b2",
+      "seconds": 1,
       "sample_rate": 16000,
-      "samples": 16000,
-      "batch_size": 2,
-      "backend": "torch",
       "precision": "bf16",
       "graph": "audio",
+      "batch_size": 2,
       "cudnn_benchmark": true,
       "fused_bidirectional": true,
-      "median_rtfx": 33.091700185979604
+      "trials": 3,
+      "median_rtfx": 33.091700185979604,
+      "minimum_rtfx": 33.048739654360666,
+      "maximum_rtfx": 33.16244215635512,
+      "speedup_vs_base": 1.2756909986755947
     },
     {
+      "path": "performant",
+      "configuration": "torch-bf16-audio-tuned-b1",
+      "seconds": 5,
       "sample_rate": 16000,
-      "samples": 80000,
-      "batch_size": 1,
-      "backend": "torch",
       "precision": "bf16",
       "graph": "audio",
+      "batch_size": 1,
       "cudnn_benchmark": true,
       "fused_bidirectional": false,
-      "median_rtfx": 46.98826226483325
+      "trials": 3,
+      "median_rtfx": 46.98826226483325,
+      "minimum_rtfx": 46.91501116489007,
+      "maximum_rtfx": 47.096432302318505,
+      "speedup_vs_base": 1.5223213118886632
     },
     {
+      "path": "performant",
+      "configuration": "torch-bf16-audio-tuned-b1",
+      "seconds": 10,
       "sample_rate": 16000,
-      "samples": 160000,
-      "batch_size": 1,
-      "backend": "torch",
       "precision": "bf16",
       "graph": "audio",
+      "batch_size": 1,
       "cudnn_benchmark": true,
       "fused_bidirectional": false,
-      "median_rtfx": 46.44698271963657
+      "trials": 3,
+      "median_rtfx": 46.44698271963657,
+      "minimum_rtfx": 46.22445441910422,
+      "maximum_rtfx": 46.75836453138938,
+      "speedup_vs_base": 1.5753147977093314
     }
   ],
-  "selection_note": "Selection uses observed medians; assess setup costs and small differences before deployment",
   "selected_quality": {
     "clips": 24,
     "mean_delta_pesq": 0.0002257277568181356,
@@ -54,5 +57,13 @@
     "minimum_output_snr_db": 43.47079862055047,
     "worst_delta_pesq": -0.008689641952514648,
     "worst_delta_stoi": -0.0001296590877264414
+  },
+  "variable_length_recommendation": {
+    "precision": "bf16",
+    "backend": "torch",
+    "graph": "none",
+    "batch_size": 1,
+    "warmup": 0,
+    "trials": 1
   }
 }

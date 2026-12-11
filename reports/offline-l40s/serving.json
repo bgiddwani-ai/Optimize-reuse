@@ -1,98 +1,74 @@
 [
   {
-    "configuration": "bf16-audio-d1-c1",
-    "median_rtfx": 30.28280970244863,
-    "median_p50_ms": 32.95223099985378,
-    "median_p99_ms": 33.51047913998627
-  },
-  {
-    "configuration": "bf16-audio-d1-c32",
-    "median_rtfx": 30.614361193777405,
-    "median_p50_ms": 1028.6897625001075,
-    "median_p99_ms": 1044.774494869971
-  },
-  {
-    "configuration": "bf16-audio-d5-c1",
-    "median_rtfx": 44.856304453323176,
-    "median_p50_ms": 111.44431199977589,
-    "median_p99_ms": 113.5420817399563
-  },
-  {
-    "configuration": "bf16-audio-d5-c32",
-    "median_rtfx": 45.17867488448332,
-    "median_p50_ms": 3513.0866185002105,
-    "median_p99_ms": 3547.6806800500117
-  },
-  {
-    "configuration": "bf16-d1-c1",
-    "median_rtfx": 20.07409853503907,
-    "median_p50_ms": 49.38425700015614,
-    "median_p99_ms": 52.55042099000093
-  },
-  {
-    "configuration": "bf16-d1-c32",
-    "median_rtfx": 20.068021965213116,
-    "median_p50_ms": 1555.2114769998298,
-    "median_p99_ms": 1606.0431274202256
-  },
-  {
-    "configuration": "bf16-d5-c1",
-    "median_rtfx": 44.01701802842294,
-    "median_p50_ms": 113.56493700009196,
-    "median_p99_ms": 114.82978267028557
-  },
-  {
-    "configuration": "bf16-d5-c32",
-    "median_rtfx": 44.30690699911962,
-    "median_p50_ms": 3578.061326499892,
-    "median_p99_ms": 3617.6845117300036
-  },
-  {
+    "path": "base",
     "configuration": "fp32-d1-c1",
+    "seconds": 1,
+    "concurrency": 1,
     "median_rtfx": 24.747856847199856,
     "median_p50_ms": 40.07402450019981,
     "median_p99_ms": 42.75139631006822
   },
   {
+    "path": "base",
     "configuration": "fp32-d1-c32",
+    "seconds": 1,
+    "concurrency": 32,
     "median_rtfx": 24.81930584565868,
     "median_p50_ms": 1263.5050034998585,
     "median_p99_ms": 1280.953096380017
   },
   {
+    "path": "base",
     "configuration": "fp32-d5-c1",
+    "seconds": 5,
+    "concurrency": 1,
     "median_rtfx": 29.40662066086774,
     "median_p50_ms": 169.88264900010108,
     "median_p99_ms": 171.98735411989674
   },
   {
+    "path": "base",
     "configuration": "fp32-d5-c32",
+    "seconds": 5,
+    "concurrency": 32,
     "median_rtfx": 29.426118647556475,
     "median_p50_ms": 5407.449160999931,
     "median_p99_ms": 5440.655393069919
   },
   {
-    "configuration": "hybrid-audio-d1-c1",
-    "median_rtfx": 29.95862829522307,
-    "median_p50_ms": 33.312162500351405,
-    "median_p99_ms": 33.86150222007018
+    "path": "performant",
+    "configuration": "bf16-audio-d1-c1",
+    "seconds": 1,
+    "concurrency": 1,
+    "median_rtfx": 30.28280970244863,
+    "median_p50_ms": 32.95223099985378,
+    "median_p99_ms": 33.51047913998627
   },
   {
-    "configuration": "hybrid-audio-d1-c32",
-    "median_rtfx": 30.34025918014439,
-    "median_p50_ms": 1037.6814080000258,
-    "median_p99_ms": 1054.1722259100197
+    "path": "performant",
+    "configuration": "bf16-audio-d1-c32",
+    "seconds": 1,
+    "concurrency": 32,
+    "median_rtfx": 30.614361193777405,
+    "median_p50_ms": 1028.6897625001075,
+    "median_p99_ms": 1044.774494869971
   },
   {
-    "configuration": "hybrid-audio-d5-c1",
-    "median_rtfx": 43.74078979748469,
-    "median_p50_ms": 114.34712100003708,
-    "median_p99_ms": 116.4197122199812
+    "path": "performant",
+    "configuration": "bf16-audio-d5-c1",
+    "seconds": 5,
+    "concurrency": 1,
+    "median_rtfx": 44.856304453323176,
+    "median_p50_ms": 111.44431199977589,
+    "median_p99_ms": 113.5420817399563
   },
   {
-    "configuration": "hybrid-audio-d5-c32",
-    "median_rtfx": 43.550941764065314,
-    "median_p50_ms": 3639.643998500105,
-    "median_p99_ms": 3682.3684148200346
+    "path": "performant",
+    "configuration": "bf16-audio-d5-c32",
+    "seconds": 5,
+    "concurrency": 32,
+    "median_rtfx": 45.17867488448332,
+    "median_p50_ms": 3513.0866185002105,
+    "median_p99_ms": 3547.6806800500117
   }
 ]

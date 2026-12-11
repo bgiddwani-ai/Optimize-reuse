@@ -1,5 +1,2 @@
-# Preserve generated SVG formatting and original log bytes for evidence hashes.
-reports/*.svg -whitespace
-reports/raw/logs/*.log -whitespace
+# Preserve the original bytes of published run logs.
 reports/offline-l40s/raw/**/*.log -whitespace
-reports/offline-l40s/raw/profiles/**/*.txt -whitespace

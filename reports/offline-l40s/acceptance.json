@@ -4,90 +4,6 @@
   "configurations": [
     {
       "kind": "offline",
-      "configuration": "hybrid-bf16-audio-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "hybrid-bf16-audio-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "hybrid-bf16-core-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "hybrid-bf16-core-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "hybrid-bf16-none-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "hybrid-bf16-none-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
       "configuration": "reference",
       "measured_clips": 288,
       "measured_batches": 288,
@@ -102,447 +18,98 @@
     },
     {
       "kind": "offline",
-      "configuration": "torch-bf16-audio-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-audio-b16",
-      "measured_clips": 288,
-      "measured_batches": 18,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-audio-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-audio-b32",
-      "measured_clips": 192,
-      "measured_batches": 6,
-      "saved_outputs": 16,
-      "quality_checks": 16,
-      "measured_durations": [
-        1.0,
-        5.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-audio-b4",
-      "measured_clips": 288,
-      "measured_batches": 72,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-audio-b8",
-      "measured_clips": 288,
-      "measured_batches": 36,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-audio-fused-tuned-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
       "configuration": "torch-bf16-audio-fused-tuned-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
+      "measured_clips": 96,
+      "measured_batches": 48,
+      "saved_outputs": 8,
+      "quality_checks": 8,
       "measured_durations": [
-        1.0,
-        5.0,
-        10.0
+        1.0
       ],
       "trials": 3
     },
     {
       "kind": "offline",
       "configuration": "torch-bf16-audio-tuned-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-audio-tuned-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-core-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-core-b16",
-      "measured_clips": 288,
-      "measured_batches": 18,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-core-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-core-b32",
       "measured_clips": 192,
-      "measured_batches": 6,
+      "measured_batches": 192,
       "saved_outputs": 16,
       "quality_checks": 16,
       "measured_durations": [
-        1.0,
-        5.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-core-b4",
-      "measured_clips": 288,
-      "measured_batches": 72,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
         5.0,
         10.0
       ],
       "trials": 3
     },
     {
-      "kind": "offline",
-      "configuration": "torch-bf16-core-b8",
-      "measured_clips": 288,
-      "measured_batches": 36,
+      "kind": "variable",
+      "configuration": "reference",
+      "measured_clips": 24,
+      "measured_batches": 24,
+      "saved_outputs": 24,
+      "quality_checks": 0,
+      "measured_durations": [
+        1.0,
+        1.391375,
+        1.78275,
+        2.174125,
+        2.5654375,
+        2.9568125,
+        3.3481875,
+        3.739125,
+        4.1305,
+        4.521875,
+        4.91325,
+        5.304625,
+        5.6959375,
+        6.0873125,
+        6.47825,
+        6.869625,
+        7.261,
+        7.652375,
+        8.04375,
+        8.435125,
+        8.8264375,
+        9.217375,
+        9.60875,
+        10.0
+      ],
+      "trials": 1
+    },
+    {
+      "kind": "variable",
+      "configuration": "bf16-eager",
+      "measured_clips": 24,
+      "measured_batches": 24,
       "saved_outputs": 24,
       "quality_checks": 24,
       "measured_durations": [
         1.0,
-        5.0,
+        1.391375,
+        1.78275,
+        2.174125,
+        2.5654375,
+        2.9568125,
+        3.3481875,
+        3.739125,
+        4.1305,
+        4.521875,
+        4.91325,
+        5.304625,
+        5.6959375,
+        6.0873125,
+        6.47825,
+        6.869625,
+        7.261,
+        7.652375,
+        8.04375,
+        8.435125,
+        8.8264375,
+        9.217375,
+        9.60875,
         10.0
       ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-b16",
-      "measured_clips": 288,
-      "measured_batches": 18,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-b32",
-      "measured_clips": 288,
-      "measured_batches": 9,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-b4",
-      "measured_clips": 288,
-      "measured_batches": 72,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-b8",
-      "measured_clips": 288,
-      "measured_batches": 36,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-tuned-b1",
-      "measured_clips": 288,
-      "measured_batches": 288,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-tuned-b2",
-      "measured_clips": 288,
-      "measured_batches": 144,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "offline",
-      "configuration": "torch-bf16-none-tuned-b4",
-      "measured_clips": 288,
-      "measured_batches": 72,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        5.0,
-        10.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-audio-d1-c1",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        1.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-audio-d1-c32",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        1.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-audio-d5-c1",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        5.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-audio-d5-c32",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        5.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-d1-c1",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        1.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-d1-c32",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        1.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-d5-c1",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        5.0
-      ],
-      "trials": 3
-    },
-    {
-      "kind": "serving",
-      "configuration": "bf16-d5-c32",
-      "measured_clips": 192,
-      "measured_batches": 192,
-      "saved_outputs": 8,
-      "quality_checks": 8,
-      "measured_durations": [
-        5.0
-      ],
-      "trials": 3
+      "trials": 1
     },
     {
       "kind": "serving",
@@ -594,7 +161,7 @@
     },
     {
       "kind": "serving",
-      "configuration": "hybrid-audio-d1-c1",
+      "configuration": "bf16-audio-d1-c1",
       "measured_clips": 192,
       "measured_batches": 192,
       "saved_outputs": 8,
@@ -606,7 +173,7 @@
     },
     {
       "kind": "serving",
-      "configuration": "hybrid-audio-d1-c32",
+      "configuration": "bf16-audio-d1-c32",
       "measured_clips": 192,
       "measured_batches": 192,
       "saved_outputs": 8,
@@ -618,7 +185,7 @@
     },
     {
       "kind": "serving",
-      "configuration": "hybrid-audio-d5-c1",
+      "configuration": "bf16-audio-d5-c1",
       "measured_clips": 192,
       "measured_batches": 192,
       "saved_outputs": 8,
@@ -630,7 +197,7 @@
     },
     {
       "kind": "serving",
-      "configuration": "hybrid-audio-d5-c32",
+      "configuration": "bf16-audio-d5-c32",
       "measured_clips": 192,
       "measured_batches": 192,
       "saved_outputs": 8,
@@ -639,161 +206,15 @@
         5.0
       ],
       "trials": 3
-    },
-    {
-      "kind": "variable",
-      "configuration": "bf16-eager",
-      "measured_clips": 24,
-      "measured_batches": 24,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        1.391375,
-        1.78275,
-        2.174125,
-        2.5654375,
-        2.9568125,
-        3.3481875,
-        3.739125,
-        4.1305,
-        4.521875,
-        4.91325,
-        5.304625,
-        5.6959375,
-        6.0873125,
-        6.47825,
-        6.869625,
-        7.261,
-        7.652375,
-        8.04375,
-        8.435125,
-        8.8264375,
-        9.217375,
-        9.60875,
-        10.0
-      ],
-      "trials": 1
-    },
-    {
-      "kind": "variable",
-      "configuration": "bf16-fused-audio",
-      "measured_clips": 24,
-      "measured_batches": 24,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        1.391375,
-        1.78275,
-        2.174125,
-        2.5654375,
-        2.9568125,
-        3.3481875,
-        3.739125,
-        4.1305,
-        4.521875,
-        4.91325,
-        5.304625,
-        5.6959375,
-        6.0873125,
-        6.47825,
-        6.869625,
-        7.261,
-        7.652375,
-        8.04375,
-        8.435125,
-        8.8264375,
-        9.217375,
-        9.60875,
-        10.0
-      ],
-      "trials": 1
-    },
-    {
-      "kind": "variable",
-      "configuration": "bf16-fused-eager",
-      "measured_clips": 24,
-      "measured_batches": 24,
-      "saved_outputs": 24,
-      "quality_checks": 24,
-      "measured_durations": [
-        1.0,
-        1.391375,
-        1.78275,
-        2.174125,
-        2.5654375,
-        2.9568125,
-        3.3481875,
-        3.739125,
-        4.1305,
-        4.521875,
-        4.91325,
-        5.304625,
-        5.6959375,
-        6.0873125,
-        6.47825,
-        6.869625,
-        7.261,
-        7.652375,
-        8.04375,
-        8.435125,
-        8.8264375,
-        9.217375,
-        9.60875,
-        10.0
-      ],
-      "trials": 1
-    },
-    {
-      "kind": "variable",
-      "configuration": "reference",
-      "measured_clips": 24,
-      "measured_batches": 24,
-      "saved_outputs": 24,
-      "quality_checks": 0,
-      "measured_durations": [
-        1.0,
-        1.391375,
-        1.78275,
-        2.174125,
-        2.5654375,
-        2.9568125,
-        3.3481875,
-        3.739125,
-        4.1305,
-        4.521875,
-        4.91325,
-        5.304625,
-        5.6959375,
-        6.0873125,
-        6.47825,
-        6.869625,
-        7.261,
-        7.652375,
-        8.04375,
-        8.435125,
-        8.8264375,
-        9.217375,
-        9.60875,
-        10.0
-      ],
-      "trials": 1
     }
   ],
-  "configuration_count": 52,
-  "measured_clips": 12192,
-  "measured_batches": 7815,
-  "paired_quality_checks": 928,
-  "saved_waveform_hashes_verified": 976,
+  "configuration_count": 13,
+  "measured_clips": 2160,
+  "measured_batches": 2112,
+  "paired_quality_checks": 112,
+  "saved_waveform_hashes_verified": 160,
   "input_file_hashes_verified": 96,
   "upstream_hashes_verified": 21,
-  "engine_hashes_verified": 2,
   "fused_math_checks": 24,
-  "known_rejections": [
-    "torch-bf16-core-b32: CUDA OOM; complete shorter buckets retained",
-    "torch-bf16-audio-b32: CUDA OOM; complete shorter buckets retained",
-    "TensorRT batch-32 profile: workspace cap; replaced with batch-1/2 profile"
-  ],
-  "quality_scope": "First saved output per unique input/configuration; all measured responses validated finite and length-matched by runner"
+  "quality_scope": "Only selected base/performant durations; first output per unique input and configuration"
 }

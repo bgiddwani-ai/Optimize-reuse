@@ -1,167 +1,162 @@
-# Offline CUDA graph experiment
+# Reproduce L40S base versus performant
 
-**Status: qualified on NVIDIA L40S.** See the [measured report](../reports/offline-l40s/REPORT.md)
-for 52 configurations, 928 passing paired checks, actual batch sizes, rejected
-cases and timing scope. The earlier L4 reports remain separate.
+The [recorded results](../reports/offline-l40s/REPORT.md) cover mono 16 kHz clips,
+1–10 seconds, on one otherwise idle NVIDIA L40S. Use a fresh checkout and empty
+artifact directories. The workflow refuses to overwrite previous measurements.
 
-The target workload is mono 16 kHz clips lasting 1–10 seconds. The initial
-controlled matrix uses the existing 1, 5 and 10 second held-out clips. Run all
-commands inside the provided CUDA container on an otherwise idle GPU.
-
-## Process an offline manifest
+## 1. Build and prepare
 
 ```bash
+docker build -t reuse-opt:latest .
 docker run --rm --gpus all --shm-size=2g \
-  -v "$PWD:/workspace" -w /workspace reuse-opt:latest \
-  python -m reuse_accel.offline \
-    --manifest data/eval/manifest.jsonl \
-    --sample-rate 16000 --precision bf16 --graph none \
-    --batch-size 1 --warmup 0 --trials 1 --export-wav \
-    --output artifacts/offline-job
+  -v "$PWD:/workspace" -w /workspace -it reuse-opt:latest bash
 ```
 
-This is the recommended starting point for varied lengths. `--warmup 0` avoids
-three discarded forwards for each unique shape and is supported for eager jobs.
-The 24-distinct-length job measured 20.8 RTFx including setup/IO/export after
-Python imports; forcing audio graphs measured 5.6 RTFx. Native execution has no
-artificial batch-eight limit; available GPU memory sets the practical limit.
-
-For large buckets of repeated exact shapes, use `--graph audio --warmup 3
---cudnn-benchmark`: batch two reached 32.92 RTFx at one second; batch one reached
-46.99/46.45 RTFx at five/ten seconds. `--graph core` retains the earlier core-only
-capture. The optional `--fused-bidirectional` Triton join reached 33.09 RTFx at one
-second but regressed longer cases. It is not enabled by default. Kernel JIT,
-autotuning and capture costs must be amortized across enough repeated shapes.
-
-The manifest format is documented in the main README. File names are derived
-from a hash of each input ID and prefixed with the actual batch size. The
-`requests.jsonl` file maps input IDs to output arrays; `--export-wav` additionally
-exports FLOAT WAV files alongside those arrays. The default rate filter selects
-16 kHz input and never resamples it. No duration filter is applied unless
-`--seconds` is supplied.
-
-Clips are grouped by exact sample count and rate. Each input is processed once
-per trial by default. There is no length padding or chunking: temporal padding
-changes the model's InstanceNorm statistics. Production workloads with mostly
-unique lengths may therefore have mostly batch-one buckets.
-
-## Run the controlled matrix
-
-```bash
-docker run --rm --gpus all --shm-size=2g \
-  -v "$PWD:/workspace" -w /workspace reuse-opt:latest \
-  python scripts/offline_matrix.py \
-    --manifest data/eval/manifest.jsonl \
-    --batch-sizes 1 2 4 8 16 32 \
-    --load-repeats 4 --trials 3 \
-    --output artifacts/offline-matrix
-```
-
-Each candidate runs in a fresh process to isolate OOM failures and graph memory.
-The matrix compares eager FP32 with native BF16 eager, core graph, and full audio
-graph at each requested batch size. The optional TensorRT directory adds hybrid
-BF16 controls at batch one, where existing profiles support all three durations.
-Larger TensorRT batches need appropriate rebuilt profiles before comparison.
-
-`--load-repeats 4` explicitly repeats the eight existing unique clips in each
-duration bucket four times, permitting an actual batch of 32. Repeated clips
-measure load throughput and do not increase the quality evaluation set. Reports
-record unique utterances, load utterances, requested batch size and actual batch
-size separately. Partial batches are measured as their actual size.
-
-Successful candidates receive paired signed SI-SDR, STOI, PESQ and waveform
-checks against the same run's eager FP32 reference. Gates are unchanged from the
-existing qualification: output SNR ≥20 dB, STOI delta ≥−0.01 and PESQ delta ≥−0.05.
-Failures and process logs remain in `matrix.json` and per-candidate log files.
-A completed sweep can contain rejected candidates; inspect individual quality
-results before selecting a configuration. No deployment is performed.
-
-## Timing and capture
-
-Steady-state wall time includes pinned H2D, the complete enhancement pipeline,
-pinned D2H, host scheduling and a final CUDA synchronization. Requests within an
-exact-shape bucket queue on one stream. Model loading, input file IO, pinning,
-warmup, capture, output validation and exports are excluded. Setup and exports
-are also included in a separate total job duration; it is not a replacement for
-a production file-IO benchmark. Three trials are the default.
-
-The full audio graph captures STFT, model inference, artifact suppression and
-synthesis. `torch.istft` performs a host-visible window-envelope check; the new
-synthesis uses inverse FFT and overlap-add with a window envelope validated
-before capture. FP32 synthesis is preserved. CPU tests compare it to the pinned
-model's current synthesis at every supported rate, with exact and odd sample
-counts, multiple batch sizes and suppressed frames. Full-model GPU comparison
-is verified by the saved paired model outputs in the L40S qualification.
-
-One active graph is retained, bounding graph cache growth. Every new exact shape
-requires warmup and capture. `audio_graph_capture_seconds` records full-audio
-capture/setup time; short jobs can lose any steady-state benefit to this cost.
-The returned CUDA graph output buffer is reused, so callers must consume or
-copy it before the next invocation. The provided runner queues its D2H copy
-before replaying the next batch on the same stream.
-
-## Profile the bottleneck
-
-```bash
-python -m reuse_accel.profile --seconds 1 --batch-size 1 \
-  --precision bf16 --graph none --output artifacts/profile-eager
-python -m reuse_accel.profile --seconds 1 --batch-size 1 \
-  --precision bf16 --graph audio --output artifacts/profile-audio-graph
-```
-
-The profiler writes a Chrome trace and CPU/CUDA operator tables. These runs are
-diagnostic and must not be used as benchmark timings. Inspect kernel costs and
-host launch gaps before attempting further kernel changes.
-
-## Reproduce the recorded offline qualification
-
-Start with a fresh checkout and artifact directories. Build the Docker image as
-documented in the main README, then run this sequence inside the container with
-the checkout mounted at `/workspace` and `PYTHONPATH=/workspace`. The commands
-run sequentially on one idle GPU. Result directories must be fresh so previous
-evidence is preserved.
+Run the remaining commands inside that container:
 
 ```bash
 python -m reuse_accel.download
 python scripts/inventory.py
 python scripts/prepare_eval.py --speakers 4 --rates 8000 16000 48000
-python scripts/offline_matrix.py --output artifacts/offline-l40s \
-  --batch-sizes 1 2 4 8 16 32 --load-repeats 4 --trials 3
-python -m reuse_accel.profile --graph none --output artifacts/profiles/eager
-python -m reuse_accel.profile --graph audio --output artifacts/profiles/audio
-python -m reuse_accel.build --precision bf16 --explicit-half --force-convolutions \
-  --offline-16k --max-batch 2 --max-seconds 10 --output artifacts/engines/bf16-offline
-python scripts/offline_controls.py
-bash scripts/offline_serving.sh
-python scripts/offline_fusion_controls.py
-python scripts/offline_variable.py
-python -m reuse_accel.profile --graph audio --cudnn-benchmark \
-  --fused-bidirectional --output artifacts/profiles/fused
-python scripts/verify_offline.py
-python scripts/offline_report.py
-python scripts/precision_audit.py --engines artifacts/engines/bf16-offline \
-  --output reports/offline-l40s/engine_precision.json
-python scripts/collect_offline.py
-python scripts/plot_offline.py
 ```
 
-The `offline-l40s` directory names identify the recorded experiment. The runners
-execute on the available compatible NVIDIA GPU and save its actual hardware in
-`environment.json`; rebuild engines for that GPU. The checked-in narrative is the
-recorded L40S result. Fresh measurements generate CSV/JSON/plots for review.
-The rejected batch-32 TensorRT attempt is retained in the original raw logs; the
-reproduction sequence builds the useful batch-one/two profile directly.
+The model revision and upstream file hashes are pinned. The fixture records the
+LibriSpeech test-clean archive hash, four speakers, seed 20261210, and AWGN at
+0/10 dB. Preserve the listed fixture-rate order to reproduce the RNG sequence
+and exact input hashes. **Only its 24 clips at 16 kHz are benchmarked**; other
+fixture rates do not enter any result. The data are English with synthetic noise.
 
-Triton Server supports full-audio capture with `REUSE_CUDA_GRAPH=1` and
-`REUSE_GRAPH_SCOPE=audio`. Use `REUSE_MAX_BATCH=1` for the recorded HTTP controls.
-The custom GPU join is used by the standalone offline candidate, not these
-server controls.
-
-On the recorded toolkit 1.20.2 / driver 565.57.01 host, CDI generation required
-the supported `disable-nvsandboxutils` feature flag after the sandbox utility
-library crashed. If the same failure occurs, the tested repair is:
+## 2. Fixed lengths: base versus performant
 
 ```bash
-sudo nvidia-ctk cdi generate --feature-flag disable-nvsandboxutils \
-  --output=/etc/cdi/nvidia.yaml
+python scripts/offline_matrix.py
+python scripts/fused_check.py --output artifacts/offline-l40s/fused-math.json
 ```
+
+The runner launches a fresh process for base and each performant policy setting,
+then checks paired waveform, SI-SDR, STOI and PESQ deltas against strict FP32:
+
+| Setting | Base | Performant |
+|---|---|---|
+| Backend | Native PyTorch | Native PyTorch |
+| Precision | FP32, TF32 disabled | BF16, FP32 normalization/frontend/synthesis |
+| Graph | None | Full audio pipeline |
+| cuDNN autotuning | Disabled | Enabled |
+| Actual batch, 1 second | 1 | 2 |
+| Actual batch, 5 / 10 seconds | 1 | 1 |
+| Fused Triton join | Disabled | Enabled only for 1 second |
+| Trials / warmups | 3 / 3 | 3 / 3 |
+| Load repeats | 4 | 4 |
+
+There are eight unique clips per duration, repeated four times per trial. Load
+repeats increase measured work, not independent quality samples. To retain the
+recorded process/warmup order, each performant process measures all three
+buckets; reporting uses only its assigned durations. The raw records remain
+unchanged. The comparison contains six rows: base and performant at each length.
+
+For a large production bucket of one-second clips, use:
+
+```bash
+python -m reuse_accel.offline --manifest data/jobs.jsonl --sample-rate 16000 \
+  --seconds 1 --precision bf16 --graph audio --batch-size 2 \
+  --cudnn-benchmark --fused-bidirectional --warmup 3 --trials 1 \
+  --export-wav --output artifacts/one-second-job
+```
+
+For five/ten-second buckets use `--batch-size 1`, omit `--fused-bidirectional`,
+and set the appropriate `--seconds`. The benchmark runner omits WAV exports
+and uses three trials with four load repeats, as recorded in the table above.
+
+Fixed-shape wall time includes preloaded pinned H2D, complete enhancement,
+pinned D2H, host scheduling and final CUDA synchronization. Setup, file IO,
+pinning, warmup, capture, validation and exports are excluded. The full graph
+captures STFT, model inference, artifact suppression and synthesis. It uses
+inverse FFT and overlap-add with a window envelope validated before capture.
+
+Only one active graph is cached. Every new shape needs warmup/capture. Graph
+outputs reuse their buffer; the runner queues D2H before replaying the next batch
+on the same stream. Exact-shape grouping avoids padding, which would change
+InstanceNorm statistics. These rates apply when capture costs are amortized.
+
+## 3. Varied lengths: base versus performant
+
+```bash
+python scripts/offline_variable.py
+```
+
+This makes the recorded 24 distinct lengths spanning 1–10 seconds by cropping
+the eight existing ten-second input pairs. Both paths use eager batch one,
+zero warmup, one pass and FLOAT WAV export. Base is FP32; performant is BF16.
+No graphs, autotuning or fused join are enabled for this workload. Use the same
+settings for arbitrary varied-length jobs as shown in the main README.
+
+The job timer starts after Python imports and includes model setup, input IO,
+validation, pinning, inference and exports. Final metadata writing and interpreter
+startup are excluded. One job was recorded per path, separately from the
+three-trial fixed-shape metric. Crops reuse the source speakers/noise conditions.
+
+## 4. Triton HTTP: base versus performant
+
+```bash
+bash scripts/offline_serving.sh
+```
+
+This starts one server at a time: base FP32 eager, then performant BF16 with
+full-audio CUDA graphs. Both use batch-one dispatch, without cuDNN autotuning or
+fusion. Each serves one/five-second clips at concurrency 1/32, 64 requests per
+trial, three trials. Queue-inclusive latency and aggregate RTFx appear in
+[SERVING.md](../reports/offline-l40s/SERVING.md). Concurrency is not execution batch.
+The script shuts down its own server on completion or failure.
+
+To run the performant server independently:
+
+```bash
+REUSE_BACKEND=torch REUSE_PRECISION=bf16 REUSE_MAX_BATCH=1 \
+  REUSE_CUDA_GRAPH=1 REUSE_GRAPH_SCOPE=audio bash scripts/serve.sh
+```
+
+Use `REUSE_PRECISION=fp32 REUSE_CUDA_GRAPH=0` for base. The serving commands are
+for repeated shapes; varied traffic must amortize any recaptures. From a client
+with the client dependencies installed:
+
+```bash
+python -m reuse_accel.enhance noisy.wav enhanced.wav --url localhost:8000
+```
+
+## 5. Audit and generate reports
+
+```bash
+python scripts/verify_offline.py
+python scripts/collect_offline.py
+python scripts/offline_report.py
+python scripts/plot_offline.py
+python scripts/checksums.py
+sha256sum -c reports/offline-l40s/SHA256SUMS
+```
+
+Per-clip gates are output SNR ≥20 dB, STOI delta ≥−0.01 and PESQ delta ≥−0.05,
+with signed performant-minus-base deltas. SI-SDR is informational. The audit
+checks trial/repeat coverage, input and saved output hashes, finite float32
+audio with unchanged lengths, upstream files and fused-join math. It selects
+only the fixed policy's assigned durations, plus the two varied-job paths and
+two HTTP paths. Raw metadata and plots are generated from existing measurements;
+large arrays, input audio and weights stay outside Git.
+
+## Optional TensorRT backend
+
+TensorRT conversion is available for the CNN encoder and magnitude/phase
+decoders; Mamba keeps its native CUDA kernels and STFT/iSTFT stay FP32. This
+backend is separate from the selected performant comparison above. Build on
+the target GPU, rather than copying engine plans between GPUs:
+
+```bash
+python -m reuse_accel.build --precision bf16 --offline-16k --max-batch 2 \
+  --explicit-half --force-convolutions --output artifacts/engines/bf16-offline
+python scripts/precision_audit.py --engines artifacts/engines/bf16-offline \
+  --output artifacts/engines/bf16-offline/precision.json
+```
+
+For hybrid inference, add `--backend hybrid --engines artifacts/engines/bf16-offline`
+to the offline runner. Inspect actual engine formats and repeat the paired
+quality check before using another backend. No TensorRT performance rows are
+included in this base/performant report.
