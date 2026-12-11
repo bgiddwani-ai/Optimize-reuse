@@ -17,10 +17,16 @@ def main():
     p.add_argument("--graph", choices=["none", "core", "audio"], default="none")
     p.add_argument("--seconds", type=float, default=1)
     p.add_argument("--batch-size", type=int, default=1)
+    p.add_argument("--fused-bidirectional", action="store_true")
+    p.add_argument("--cudnn-benchmark", action="store_true")
     p.add_argument("--output", required=True)
     args = p.parse_args()
     enhancer = Enhancer(args.snapshot, args.backend, args.precision, args.engines,
                         cuda_graph=args.graph == "core")
+    torch.backends.cudnn.benchmark = args.cudnn_benchmark
+    if args.fused_bidirectional:
+        from .fused import enable_fused_bidirectional
+        enable_fused_bidirectional(enhancer.model)
     runner = AudioGraph(enhancer) if args.graph == "audio" else enhancer
     audio = torch.randn(args.batch_size, round(16000 * args.seconds), device="cuda") * 0.05
     out = Path(args.output)

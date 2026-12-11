@@ -1,0 +1,62 @@
+{
+  "model_revision": "31f82f2efad1095034492f236e8dac9239ba713b",
+  "precision_permission": "bf16",
+  "activation_mode": "explicit_half",
+  "convolution_precision_required": true,
+  "offline_16k_profile": true,
+  "scope": "TensorRT encoder/decoders; native Mamba CUDA; FP32 STFT/iSTFT",
+  "tensorrt": "10.9.0.34",
+  "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+  "cuda": "12.8",
+  "gpu": "NVIDIA L40S",
+  "capability": [
+    8,
+    9
+  ],
+  "encoder_profiles": [
+    [
+      [
+        1,
+        321,
+        201
+      ],
+      [
+        2,
+        321,
+        1001
+      ],
+      [
+        2,
+        321,
+        2001
+      ]
+    ]
+  ],
+  "decoder_profiles": [
+    [
+      [
+        1,
+        64,
+        51,
+        161
+      ],
+      [
+        2,
+        64,
+        251,
+        161
+      ],
+      [
+        2,
+        64,
+        501,
+        161
+      ]
+    ]
+  ],
+  "engine_sha256": {
+    "encoder.plan": "e29e95ad4d3afde554c179b5b0a7fede4fe2f2d79d9cc401bc2ef5c28b6effaf",
+    "decoder.plan": "a57808fc6d6fcce46bd6d35ae8a6a86879b9af1373fbec3b92b47cc8fd3a0b15"
+  },
+  "validation": "built; waveform parity and performance not yet evaluated"
+}

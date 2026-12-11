@@ -1,0 +1,31 @@
+{
+  "direction": "candidate minus eager FP32; positive quality delta is better",
+  "gates": {
+    "reference": "artifacts/offline-l40s/reference",
+    "candidate": "artifacts/offline-l40s/torch-bf16-audio-fused-tuned-b1",
+    "output": "artifacts/offline-l40s/torch-bf16-audio-fused-tuned-b1-quality.json",
+    "perceptual": true,
+    "min_output_snr_db": 20,
+    "max_stoi_drop": 0.01,
+    "max_pesq_drop": 0.05
+  },
+  "passed": true,
+  "clean_reference_count": 24,
+  "perceptual_evaluated": true,
+  "means": {
+    "candidate_pesq": 2.2333607524633408,
+    "candidate_si_sdr_db": 13.07856399458492,
+    "candidate_stoi": 0.9396793989846525,
+    "delta_pesq": 0.0008887499570846558,
+    "delta_si_sdr_db": -0.0002411087486671922,
+    "delta_stoi": 3.870715162695992e-06,
+    "max_abs_error": 0.0034991145415309197,
+    "noisy_si_sdr_db": 4.989496725242783,
+    "output_snr_db": 45.7763861810059,
+    "reference_pesq": 2.232472002506256,
+    "reference_si_sdr_db": 13.078805103333591,
+    "reference_stoi": 0.9396755282694897,
+    "relative_rmse": 0.005168927078563669,
+    "rmse": 0.000418862511618165
+  }
+}

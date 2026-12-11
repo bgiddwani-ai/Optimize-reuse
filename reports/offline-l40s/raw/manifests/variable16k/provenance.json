@@ -1,0 +1,6 @@
+{
+  "scope": "24 distinct lengths cropped from the eight existing 16 kHz/10 s paired inputs",
+  "independence": "reuses original speakers/noise conditions; no claim of 24 independent sources",
+  "temporal_padding": false,
+  "source_manifest": "data/eval/manifest.jsonl"
+}

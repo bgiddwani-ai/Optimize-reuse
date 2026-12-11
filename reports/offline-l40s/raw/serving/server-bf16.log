@@ -1,0 +1,61 @@
+Warning: '--strict-model-config' has been deprecated! Please use '--disable-auto-complete-config' instead.
+I1211 06:53:14.473602 1100 pinned_memory_manager.cc:277] "Pinned memory pool is created at '0x7fa020000000' with size 268435456"
+I1211 06:53:14.475758 1100 cuda_memory_manager.cc:107] "CUDA memory pool is created on device 0 with size 67108864"
+I1211 06:53:14.480282 1100 model_lifecycle.cc:473] "loading: reuse:1"
+I1211 06:53:14.483919 1100 python_be.cc:1840] "Forcing CPU only input tensors."
+I1211 06:53:14.484083 1100 python_be.cc:2249] "TRITONBACKEND_ModelInstanceInitialize: reuse_0_0 (GPU device 0)"
+RE-USE graph enabled=False scope=audio
+I1211 06:53:17.997834 1100 model_lifecycle.cc:849] "successfully loaded 'reuse'"
+I1211 06:53:17.997916 1100 server.cc:604] 
++------------------+------+
+| Repository Agent | Path |
++------------------+------+
++------------------+------+
+
+I1211 06:53:17.997957 1100 server.cc:631] 
++---------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Backend | Path                                                  | Config                                                                                                                                                         |
++---------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| python  | /opt/tritonserver/backends/python/libtriton_python.so | {"cmdline":{"auto-complete-config":"false","backend-directory":"/opt/tritonserver/backends","min-compute-capability":"6.000000","default-max-batch-size":"4"}} |
++---------+-------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1211 06:53:17.997992 1100 server.cc:674] 
++-------+---------+--------+
+| Model | Version | Status |
++-------+---------+--------+
+| reuse | 1       | READY  |
++-------+---------+--------+
+
+I1211 06:53:18.039592 1100 metrics.cc:890] "Collecting metrics for GPU 0: NVIDIA L40S"
+I1211 06:53:18.042671 1100 metrics.cc:783] "Collecting CPU metrics"
+I1211 06:53:18.042784 1100 tritonserver.cc:2598] 
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Option                           | Value                                                                                                                                                                                                           |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| server_id                        | triton                                                                                                                                                                                                          |
+| server_version                   | 2.56.0                                                                                                                                                                                                          |
+| server_extensions                | classification sequence model_repository model_repository(unload_dependents) schedule_policy model_configuration system_shared_memory cuda_shared_memory binary_tensor_data parameters statistics trace logging |
+| model_repository_path[0]         | /tmp/tmp.Xcd8AsS4NK                                                                                                                                                                                             |
+| model_control_mode               | MODE_NONE                                                                                                                                                                                                       |
+| strict_model_config              | 1                                                                                                                                                                                                               |
+| model_config_name                |                                                                                                                                                                                                                 |
+| rate_limit                       | OFF                                                                                                                                                                                                             |
+| pinned_memory_pool_byte_size     | 268435456                                                                                                                                                                                                       |
+| cuda_memory_pool_byte_size{0}    | 67108864                                                                                                                                                                                                        |
+| min_supported_compute_capability | 6.0                                                                                                                                                                                                             |
+| strict_readiness                 | 1                                                                                                                                                                                                               |
+| exit_timeout                     | 30                                                                                                                                                                                                              |
+| cache_enabled                    | 0                                                                                                                                                                                                               |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1211 06:53:18.044620 1100 grpc_server.cc:2560] "Started GRPCInferenceService at 0.0.0.0:8001"
+I1211 06:53:18.044786 1100 http_server.cc:4755] "Started HTTPService at 0.0.0.0:8000"
+I1211 06:53:18.085882 1100 http_server.cc:358] "Started Metrics Service at 0.0.0.0:8002"
+Signal (2) received.
+I1211 06:54:28.761372 1100 server.cc:305] "Waiting for in-flight requests to complete."
+I1211 06:54:28.761401 1100 server.cc:321] "Timeout 30: Found 0 model versions that have in-flight inferences"
+I1211 06:54:28.761508 1100 server.cc:336] "All models are stopped, unloading models"
+I1211 06:54:28.761522 1100 server.cc:345] "Timeout 30: Found 1 live models and 0 in-flight non-inference requests"
+I1211 06:54:29.761633 1100 server.cc:345] "Timeout 29: Found 1 live models and 0 in-flight non-inference requests"
+I1211 06:54:30.594988 1100 model_lifecycle.cc:636] "successfully unloaded 'reuse' version 1"
+I1211 06:54:30.761798 1100 server.cc:345] "Timeout 28: Found 0 live models and 0 in-flight non-inference requests"

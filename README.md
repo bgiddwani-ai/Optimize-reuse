@@ -11,10 +11,41 @@ saved engine layer reports for the selected TensorRT tactics. This is a hybrid
 implementation, not a claim that selective scan has been converted to TensorRT.
 Optional CUDA graphs reduce host launch overhead for exact repeated shapes.
 
-An additional [offline batch and full-audio CUDA graph experiment](docs/OFFLINE.md)
-targets 16 kHz, 1–10 second clips. Its CPU checks pass; GPU performance and
-full-model quality validation are pending. It is separate from the measured
-qualification below.
+The [16 kHz offline experiment](reports/offline-l40s/REPORT.md) is qualified on
+NVIDIA L40S: **52 measured configurations, 12,192 clip responses and 928 passing
+paired quality checks**. Two batch-32 graph attempts reject ten-second clips
+with CUDA OOM; their successful shorter buckets are retained.
+
+For **varied-length offline clips, use native BF16 eager inference**. A job with
+24 distinct lengths spanning 1–10 seconds achieved **20.8 RTFx** including model
+setup, IO and exports after Python imports. Forced full-audio graphs achieved
+5.6 RTFx because every shape required capture.
+
+Repeated exact-shape steady-state results use three trials and include complete
+enhancement and transfers; setup, capture and file IO are excluded:
+
+| Clip length | Best measured RTFx | Actual batch | Gain vs best eager BF16 |
+|---|---:|---:|---:|
+| 1 second | 33.09 | 2 | 4.0% |
+| 5 seconds | 46.99 | 1 | 4.6% |
+| 10 seconds | 46.45 | 1 | 3.0% |
+
+The one-second peak includes an optional Triton join kernel; the simpler tuned
+audio graph reaches 32.92 RTFx. Fusion is not a default: it regressed longer
+cases and added setup cost to the varied-length job. TensorRT CNN controls
+remained slower than the native BF16 candidates. See [offline reproduction and
+usage](docs/OFFLINE.md), [HTTP results](reports/offline-l40s/SERVING.md), and
+[all batch curves](reports/offline-l40s/performance.png).
+
+```bash
+docker run --rm --gpus all --shm-size=2g \
+  -v "$PWD:/workspace" -w /workspace reuse-opt:latest \
+  python -m reuse_accel.offline --manifest data/jobs.jsonl \
+    --precision bf16 --graph none --batch-size 1 \
+    --warmup 0 --trials 1 --export-wav --output artifacts/offline-job
+```
+
+The following results record the earlier, separate L4 qualification.
 
 The recorded NVIDIA L4 qualification is complete: **26 configurations, 5,160
 measured requests, and 584 passing paired quality checks**. Eager FP16 produced

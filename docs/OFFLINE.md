@@ -1,8 +1,8 @@
 # Offline CUDA graph experiment
 
-**Status: implemented, CPU math checks pass; GPU capture, throughput and complete
-model quality qualification are pending.** No performance gain is claimed for
-this path yet. The existing reports describe the earlier experiment.
+**Status: qualified on NVIDIA L40S.** See the [measured report](../reports/offline-l40s/REPORT.md)
+for 52 configurations, 928 passing paired checks, actual batch sizes, rejected
+cases and timing scope. The earlier L4 reports remain separate.
 
 The target workload is mono 16 kHz clips lasting 1–10 seconds. The initial
 controlled matrix uses the existing 1, 5 and 10 second held-out clips. Run all
@@ -15,16 +15,23 @@ docker run --rm --gpus all --shm-size=2g \
   -v "$PWD:/workspace" -w /workspace reuse-opt:latest \
   python -m reuse_accel.offline \
     --manifest data/eval/manifest.jsonl \
-    --sample-rate 16000 --precision bf16 --graph audio \
-    --batch-size 1 --trials 1 --export-wav \
+    --sample-rate 16000 --precision bf16 --graph none \
+    --batch-size 1 --warmup 0 --trials 1 --export-wav \
     --output artifacts/offline-job
 ```
 
-This command is an experimental candidate invocation, not a recommendation of
-the best batch size. Select the batch size and graph mode from matched GPU
-measurements. Replace `--graph audio` with `none` for the eager control or `core`
-for the existing model-only graph. Native execution has no artificial batch-eight
-limit in this runner; available GPU memory sets the practical limit.
+This is the recommended starting point for varied lengths. `--warmup 0` avoids
+three discarded forwards for each unique shape and is supported for eager jobs.
+The 24-distinct-length job measured 20.8 RTFx including setup/IO/export after
+Python imports; forcing audio graphs measured 5.6 RTFx. Native execution has no
+artificial batch-eight limit; available GPU memory sets the practical limit.
+
+For large buckets of repeated exact shapes, use `--graph audio --warmup 3
+--cudnn-benchmark`: batch two reached 32.92 RTFx at one second; batch one reached
+46.99/46.45 RTFx at five/ten seconds. `--graph core` retains the earlier core-only
+capture. The optional `--fused-bidirectional` Triton join reached 33.09 RTFx at one
+second but regressed longer cases. It is not enabled by default. Kernel JIT,
+autotuning and capture costs must be amortized across enough repeated shapes.
 
 The manifest format is documented in the main README. File names are derived
 from a hash of each input ID and prefixed with the actual batch size. The
@@ -47,7 +54,6 @@ docker run --rm --gpus all --shm-size=2g \
     --manifest data/eval/manifest.jsonl \
     --batch-sizes 1 2 4 8 16 32 \
     --load-repeats 4 --trials 3 \
-    --engines artifacts/engines/bf16-strict \
     --output artifacts/offline-matrix
 ```
 
@@ -85,7 +91,7 @@ synthesis uses inverse FFT and overlap-add with a window envelope validated
 before capture. FP32 synthesis is preserved. CPU tests compare it to the pinned
 model's current synthesis at every supported rate, with exact and odd sample
 counts, multiple batch sizes and suppressed frames. Full-model GPU comparison
-is still required.
+is verified by the saved paired model outputs in the L40S qualification.
 
 One active graph is retained, bounding graph cache growth. Every new exact shape
 requires warmup and capture. `audio_graph_capture_seconds` records full-audio
@@ -106,3 +112,56 @@ python -m reuse_accel.profile --seconds 1 --batch-size 1 \
 The profiler writes a Chrome trace and CPU/CUDA operator tables. These runs are
 diagnostic and must not be used as benchmark timings. Inspect kernel costs and
 host launch gaps before attempting further kernel changes.
+
+## Reproduce the recorded offline qualification
+
+Start with a fresh checkout and artifact directories. Build the Docker image as
+documented in the main README, then run this sequence inside the container with
+the checkout mounted at `/workspace` and `PYTHONPATH=/workspace`. The commands
+run sequentially on one idle GPU. Result directories must be fresh so previous
+evidence is preserved.
+
+```bash
+python -m reuse_accel.download
+python scripts/inventory.py
+python scripts/prepare_eval.py --speakers 4 --rates 8000 16000 48000
+python scripts/offline_matrix.py --output artifacts/offline-l40s \
+  --batch-sizes 1 2 4 8 16 32 --load-repeats 4 --trials 3
+python -m reuse_accel.profile --graph none --output artifacts/profiles/eager
+python -m reuse_accel.profile --graph audio --output artifacts/profiles/audio
+python -m reuse_accel.build --precision bf16 --explicit-half --force-convolutions \
+  --offline-16k --max-batch 2 --max-seconds 10 --output artifacts/engines/bf16-offline
+python scripts/offline_controls.py
+bash scripts/offline_serving.sh
+python scripts/offline_fusion_controls.py
+python scripts/offline_variable.py
+python -m reuse_accel.profile --graph audio --cudnn-benchmark \
+  --fused-bidirectional --output artifacts/profiles/fused
+python scripts/verify_offline.py
+python scripts/offline_report.py
+python scripts/precision_audit.py --engines artifacts/engines/bf16-offline \
+  --output reports/offline-l40s/engine_precision.json
+python scripts/collect_offline.py
+python scripts/plot_offline.py
+```
+
+The `offline-l40s` directory names identify the recorded experiment. The runners
+execute on the available compatible NVIDIA GPU and save its actual hardware in
+`environment.json`; rebuild engines for that GPU. The checked-in narrative is the
+recorded L40S result. Fresh measurements generate CSV/JSON/plots for review.
+The rejected batch-32 TensorRT attempt is retained in the original raw logs; the
+reproduction sequence builds the useful batch-one/two profile directly.
+
+Triton Server supports full-audio capture with `REUSE_CUDA_GRAPH=1` and
+`REUSE_GRAPH_SCOPE=audio`. Use `REUSE_MAX_BATCH=1` for the recorded HTTP controls.
+The custom GPU join is used by the standalone offline candidate, not these
+server controls.
+
+On the recorded toolkit 1.20.2 / driver 565.57.01 host, CDI generation required
+the supported `disable-nvsandboxutils` feature flag after the sandbox utility
+library crashed. If the same failure occurs, the tested repair is:
+
+```bash
+sudo nvidia-ctk cdi generate --feature-flag disable-nvsandboxutils \
+  --output=/etc/cdi/nvidia.yaml
+```

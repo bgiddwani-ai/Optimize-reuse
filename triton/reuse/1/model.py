@@ -6,17 +6,24 @@ import torch
 import triton_python_backend_utils as pb_utils
 
 from reuse_accel.runtime import Enhancer
+from reuse_accel.offline_graph import AudioGraph
 
 
 class TritonPythonModel:
     def initialize(self, args):
         torch.cuda.set_device(int(args["model_instance_device_id"]))
+        use_graph = os.getenv("REUSE_CUDA_GRAPH", "0") == "1"
+        graph_scope = os.getenv("REUSE_GRAPH_SCOPE", "core")
+        if graph_scope not in ("core", "audio"):
+            raise ValueError("REUSE_GRAPH_SCOPE must be core or audio")
         self.enhancer = Enhancer(
             os.getenv("REUSE_SNAPSHOT", "/workspace/artifacts/upstream"),
             os.getenv("REUSE_BACKEND", "hybrid"),
             os.getenv("REUSE_PRECISION", "bf16"),
             os.getenv("REUSE_ENGINES", "/workspace/artifacts/engines/bf16-strict"),
-            os.getenv("REUSE_CUDA_GRAPH", "0") == "1")
+            use_graph and graph_scope == "core")
+        self.runner = AudioGraph(self.enhancer) if use_graph and graph_scope == "audio" else self.enhancer
+        print(f"RE-USE graph enabled={use_graph} scope={graph_scope}", flush=True)
 
     def execute(self, requests):
         responses = [None] * len(requests)
@@ -38,7 +45,7 @@ class TritonPythonModel:
                 with torch.inference_mode():
                     capacity = self.enhancer.maximum_batch(rate, samples)
                     enhanced = np.concatenate([
-                        self.enhancer(torch.from_numpy(audio[i:i + capacity]).cuda(), rate).cpu().numpy()
+                        self.runner(torch.from_numpy(audio[i:i + capacity]).cuda(), rate).cpu().numpy()
                         for i in range(0, len(audio), capacity)], axis=0)
                 if not np.isfinite(enhanced).all() or enhanced.shape != audio.shape:
                     raise ValueError("Invalid enhanced output")

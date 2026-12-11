@@ -24,6 +24,20 @@ def group_batches(rows, batch_size, load_repeats=1):
         yield shape, [load[i:i + batch_size] for i in range(0, len(load), batch_size)]
 
 
+def save_progress(out, args, records, summaries, runner, job_start):
+    """Retain completed buckets if a later shape exceeds device memory."""
+    (out / "requests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+    summary = {"configuration": vars(args), "results": summaries,
+               "timing_scope": "preloaded pinned H2D + complete enhancement + pinned D2H, queued on one stream; final sync included",
+               "excluded": "model load, file IO, pinning, warmup, graph capture, output validation and export",
+               "job_seconds_including_setup_and_export": time.perf_counter() - job_start,
+               "graph_captures": runner.graph_captures,
+               "audio_graph_capture_seconds": getattr(runner, "capture_seconds", None),
+               "torch": torch.__version__, "gpu": torch.cuda.get_device_name()}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
 def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument("--manifest", required=True)
@@ -31,6 +45,10 @@ def main():
     p.add_argument("--backend", choices=["torch", "hybrid"], default="torch")
     p.add_argument("--precision", choices=["fp32", "bf16", "fp16"], default="bf16")
     p.add_argument("--engines")
+    p.add_argument("--cudnn-benchmark", action="store_true",
+                   help="Autotune convolution algorithms during warmup; evaluate quality before selection")
+    p.add_argument("--fused-bidirectional", action="store_true",
+                   help="Fuse bidirectional residual/reversal/concat with a Triton CUDA kernel")
     p.add_argument("--graph", choices=["none", "core", "audio"], default="audio")
     p.add_argument("--batch-size", type=int, default=1)
     p.add_argument("--load-repeats", type=int, default=1,
@@ -42,8 +60,10 @@ def main():
     p.add_argument("--export-wav", action="store_true")
     p.add_argument("--output", required=True)
     args = p.parse_args()
-    if min(args.batch_size, args.load_repeats, args.trials, args.warmup) < 1:
-        p.error("Batch size, repeats, trials and warmup must be positive")
+    if min(args.batch_size, args.load_repeats, args.trials) < 1 or args.warmup < 0:
+        p.error("Batch size, repeats and trials must be positive; warmup must be nonnegative")
+    if args.warmup == 0 and args.graph != "none":
+        p.error("Use --graph none for a job without warmup; graph benchmarks require capture before timing")
     job_start = time.perf_counter()
     rows = [r for r in read_manifest(args.manifest) if r["sample_rate"] == args.sample_rate
             and (not args.seconds or any(abs(r["duration"] - d) < 1e-8 for d in args.seconds))]
@@ -55,6 +75,10 @@ def main():
     (out / "audio").mkdir(parents=True, exist_ok=True)
     enhancer = Enhancer(args.snapshot, args.backend, args.precision, args.engines,
                         cuda_graph=args.graph == "core")
+    torch.backends.cudnn.benchmark = args.cudnn_benchmark
+    if args.fused_bidirectional:
+        from .fused import enable_fused_bidirectional
+        enable_fused_bidirectional(enhancer.model)
     runner = AudioGraph(enhancer) if args.graph == "audio" else enhancer
     records, summaries = [], []
     for (rate, samples), batches in group_batches(rows, args.batch_size, args.load_repeats):
@@ -118,15 +142,8 @@ def main():
                                             "output_float32_sha256": hashlib.sha256(values[index].tobytes()).hexdigest(),
                                             "backend": args.backend, "precision": args.precision,
                                             "cuda_graph": args.graph != "none", "graph_scope": args.graph})
-    (out / "requests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
-    summary = {"configuration": vars(args), "results": summaries,
-               "timing_scope": "preloaded pinned H2D + complete enhancement + pinned D2H, queued on one stream; final sync included",
-               "excluded": "model load, file IO, pinning, warmup, graph capture, output validation and export",
-               "job_seconds_including_setup_and_export": time.perf_counter() - job_start,
-               "graph_captures": runner.graph_captures,
-               "audio_graph_capture_seconds": getattr(runner, "capture_seconds", None),
-               "torch": torch.__version__, "gpu": torch.cuda.get_device_name()}
-    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+            save_progress(out, args, records, summaries, runner, job_start)
+    summary = save_progress(out, args, records, summaries, runner, job_start)
     print(json.dumps(summary, indent=2))
 
 

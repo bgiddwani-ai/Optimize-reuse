@@ -1,0 +1,30 @@
+[
+  {
+    "configuration": "bf16-eager",
+    "audio_seconds": 132.004,
+    "job_seconds_after_imports": 6.350626183999793,
+    "job_rtfx": 20.785981756032182,
+    "graph_captures": 0
+  },
+  {
+    "configuration": "bf16-fused-audio",
+    "audio_seconds": 132.004,
+    "job_seconds_after_imports": 23.469031094,
+    "job_rtfx": 5.624603737209569,
+    "graph_captures": 24
+  },
+  {
+    "configuration": "bf16-fused-eager",
+    "audio_seconds": 132.004,
+    "job_seconds_after_imports": 10.942612215000281,
+    "job_rtfx": 12.063298726701392,
+    "graph_captures": 0
+  },
+  {
+    "configuration": "reference",
+    "audio_seconds": 132.004,
+    "job_seconds_after_imports": 7.958360782999989,
+    "job_rtfx": 16.586832841503785,
+    "graph_captures": 0
+  }
+]

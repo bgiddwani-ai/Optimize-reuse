@@ -64,11 +64,15 @@ def main():
     p.add_argument("--max-batch", type=int, default=8)
     p.add_argument("--max-seconds", type=int, default=10)
     p.add_argument("--workspace-gib", type=int, default=4)
+    p.add_argument("--offline-16k", action="store_true",
+                   help="Build a fixed-frequency 16 kHz profile for 1..max-seconds and batches up to max-batch")
     p.add_argument("--explicit-half", action="store_true",
                    help="Export explicit half convolution activations with FP32 norm statistics")
     p.add_argument("--force-convolutions", action="store_true",
                    help="Require half convolution tactics, failing rather than widening to FP32")
     args = p.parse_args()
+    if args.max_batch < 1 or args.max_seconds < 1:
+        p.error("max-batch and max-seconds must be positive")
     configure()
     model, _ = load_model(args.snapshot)
     out = Path(args.output)
@@ -103,6 +107,13 @@ def main():
         ((1, 161, 101), (1, 321, 401), (1, 961, frames)),
         ((1, 161, 101), (min(4, args.max_batch), 321, 1001), (args.max_batch, 321, 1004)),
     ]
+    if args.offline_16k:
+        from .audio import stft_parameters
+        fft, hop, _ = stft_parameters(16000, model.cfg)
+        f = fft // 2 + 1
+        encoder_shapes = [((1, f, 16000 // hop + 1),
+                           (min(4, args.max_batch), f, min(5, args.max_seconds) * 16000 // hop + 1),
+                           (args.max_batch, f, args.max_seconds * 16000 // hop + 1))]
     # Conv stride-4 shape is floor((T+2-1)/4)+1; F stride-2 is floor((F-1)/2)+1.
     decoder_shapes = [tuple((s[0], 64, (s[2] + 1) // 4 + 1, (s[1] - 1) // 2 + 1)
                             for s in profile) for profile in encoder_shapes]
@@ -116,6 +127,7 @@ def main():
         "model_revision": MODEL_REVISION, "precision_permission": args.precision,
         "activation_mode": "explicit_half" if args.explicit_half else "mixed_permission",
         "convolution_precision_required": args.force_convolutions,
+        "offline_16k_profile": args.offline_16k,
         "scope": "TensorRT encoder/decoders; native Mamba CUDA; FP32 STFT/iSTFT",
         "tensorrt": trt.__version__, "torch": torch.__version__, "cuda": torch.version.cuda,
         "gpu": torch.cuda.get_device_name(), "capability": torch.cuda.get_device_capability(),

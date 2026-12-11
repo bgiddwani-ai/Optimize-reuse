@@ -1,0 +1,245 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        51,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        51,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        3,
+        161,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        3,
+        161,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        161,
+        51,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        161,
+        51,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        251,
+        161,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float32",
+      "shape": [
+        251,
+        161,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        51,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        51,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        3,
+        161,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        3,
+        161,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        161,
+        51,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        161,
+        51,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        251,
+        161,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        251,
+        161,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        51,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        51,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        3,
+        161,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        3,
+        161,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        161,
+        51,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        161,
+        51,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        251,
+        161,
+        64
+      ],
+      "strided": false,
+      "bitwise_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "shape": [
+        251,
+        161,
+        64
+      ],
+      "strided": true,
+      "bitwise_equal": true
+    }
+  ]
+}
