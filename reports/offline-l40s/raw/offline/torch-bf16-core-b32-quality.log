@@ -1,0 +1,31 @@
+{
+  "direction": "candidate minus eager FP32; positive quality delta is better",
+  "gates": {
+    "reference": "artifacts/offline-l40s/reference-subsets/torch-bf16-core-b32",
+    "candidate": "artifacts/offline-l40s/torch-bf16-core-b32",
+    "output": "artifacts/offline-l40s/torch-bf16-core-b32-quality.json",
+    "perceptual": true,
+    "min_output_snr_db": 20,
+    "max_stoi_drop": 0.01,
+    "max_pesq_drop": 0.05
+  },
+  "passed": true,
+  "clean_reference_count": 16,
+  "perceptual_evaluated": true,
+  "means": {
+    "candidate_pesq": 2.2505293861031532,
+    "candidate_si_sdr_db": 13.131324056523791,
+    "candidate_stoi": 0.9461892630067039,
+    "delta_pesq": -3.7178397178649902e-06,
+    "delta_si_sdr_db": 0.001676229646304317,
+    "delta_stoi": 1.2725021626365518e-05,
+    "max_abs_error": 0.003404818649869412,
+    "noisy_si_sdr_db": 4.991482740567985,
+    "output_snr_db": 45.929007817322834,
+    "reference_pesq": 2.250533103942871,
+    "reference_si_sdr_db": 13.129647826877484,
+    "reference_stoi": 0.9461765379850775,
+    "relative_rmse": 0.005068165875185162,
+    "rmse": 0.00042001343055241426
+  }
+}

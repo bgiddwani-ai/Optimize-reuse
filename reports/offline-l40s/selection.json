@@ -1,0 +1,58 @@
+{
+  "scope": "Exact measured shapes only; descriptive selection, not an automatic runtime policy",
+  "variable_length_recommendation": {
+    "backend": "torch",
+    "precision": "bf16",
+    "graph": "none",
+    "batch_size": 1,
+    "warmup": 0,
+    "trials": 1,
+    "cudnn_benchmark": false,
+    "fused_bidirectional": false
+  },
+  "fixed_shapes": [
+    {
+      "sample_rate": 16000,
+      "samples": 16000,
+      "batch_size": 2,
+      "backend": "torch",
+      "precision": "bf16",
+      "graph": "audio",
+      "cudnn_benchmark": true,
+      "fused_bidirectional": true,
+      "median_rtfx": 33.091700185979604
+    },
+    {
+      "sample_rate": 16000,
+      "samples": 80000,
+      "batch_size": 1,
+      "backend": "torch",
+      "precision": "bf16",
+      "graph": "audio",
+      "cudnn_benchmark": true,
+      "fused_bidirectional": false,
+      "median_rtfx": 46.98826226483325
+    },
+    {
+      "sample_rate": 16000,
+      "samples": 160000,
+      "batch_size": 1,
+      "backend": "torch",
+      "precision": "bf16",
+      "graph": "audio",
+      "cudnn_benchmark": true,
+      "fused_bidirectional": false,
+      "median_rtfx": 46.44698271963657
+    }
+  ],
+  "selection_note": "Selection uses observed medians; assess setup costs and small differences before deployment",
+  "selected_quality": {
+    "clips": 24,
+    "mean_delta_pesq": 0.0002257277568181356,
+    "mean_delta_stoi": 3.20862270882886e-06,
+    "mean_delta_si_sdr_db": 0.0007813194567195906,
+    "minimum_output_snr_db": 43.47079862055047,
+    "worst_delta_pesq": -0.008689641952514648,
+    "worst_delta_stoi": -0.0001296590877264414
+  }
+}

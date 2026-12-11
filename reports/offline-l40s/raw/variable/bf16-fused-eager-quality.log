@@ -1,0 +1,31 @@
+{
+  "direction": "candidate minus eager FP32; positive quality delta is better",
+  "gates": {
+    "reference": "artifacts/variable-l40s/reference",
+    "candidate": "artifacts/variable-l40s/bf16-fused-eager",
+    "output": "artifacts/variable-l40s/bf16-fused-eager-quality.json",
+    "perceptual": true,
+    "min_output_snr_db": 20,
+    "max_stoi_drop": 0.01,
+    "max_pesq_drop": 0.05
+  },
+  "passed": true,
+  "clean_reference_count": 24,
+  "perceptual_evaluated": true,
+  "means": {
+    "candidate_pesq": 2.236898640791575,
+    "candidate_si_sdr_db": 13.372747440626076,
+    "candidate_stoi": 0.943311272885774,
+    "delta_pesq": 0.0012736270825068157,
+    "delta_si_sdr_db": 0.0030532052777532868,
+    "delta_stoi": -9.938874406187348e-06,
+    "max_abs_error": 0.003629879366296033,
+    "noisy_si_sdr_db": 4.994776244924879,
+    "output_snr_db": 45.88566399914413,
+    "reference_pesq": 2.2356250137090683,
+    "reference_si_sdr_db": 13.369694235348325,
+    "reference_stoi": 0.9433212117601801,
+    "relative_rmse": 0.005085195946468549,
+    "rmse": 0.0003889091843586108
+  }
+}

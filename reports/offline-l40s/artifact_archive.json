@@ -1,0 +1,6 @@
+{
+  "file": "artifacts/l40s-offline-artifacts.tar.gz",
+  "bytes": 353084497,
+  "sha256": "a9d901b7da5439f2a81fc7239ddf59141d28b6497e22459368bb69a287b53cfc",
+  "contains": "raw waveforms, engine plans/ONNX, complete profiles, inputs/provenance, reports and logs; no model weights"
+}

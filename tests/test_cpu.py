@@ -12,6 +12,7 @@ import torch
 from reuse_accel.audio import AudioTransform, stft_parameters
 from reuse_accel.quality import si_sdr, waveform_delta
 from reuse_accel.subgraphs import Encoder, Decoder, ExportableInstanceNorm
+from reuse_accel.offline import group_batches
 
 
 SNAPSHOT = Path(os.getenv("REUSE_TEST_SNAPSHOT", "artifacts/upstream"))
@@ -25,6 +26,18 @@ def import_file(name, path):
 
 
 class MathTests(unittest.TestCase):
+    def test_offline_preserves_exact_lengths_and_actual_tail_batches(self):
+        rows = [{"id": str(i), "sample_rate": 16000, "samples": n}
+                for i, n in enumerate((16000, 16017, 16000, 16000))]
+        groups = dict(group_batches(rows, 2))
+        self.assertEqual([len(b) for b in groups[(16000, 16000)]], [2, 1])
+        self.assertEqual([len(b) for b in groups[(16000, 16017)]], [1])
+        self.assertEqual(sorted(r["id"] for bs in groups.values() for b in bs for r in b),
+                         ["0", "1", "2", "3"])
+        repeated = dict(group_batches(rows, 8, load_repeats=4))
+        self.assertEqual([len(b) for b in repeated[(16000, 16000)]], [8, 4])
+        self.assertEqual([len(b) for b in repeated[(16000, 16017)]], [4])
+
     def test_delta_has_signed_signal_behavior(self):
         signal = np.random.default_rng(0).standard_normal(1600)
         exact = waveform_delta(signal, signal)
@@ -95,6 +108,19 @@ class UpstreamTests(unittest.TestCase):
                 error = torch.atan2(imag, real) - fake.phase_decoder(encoded)
                 wrapped = torch.atan2(torch.sin(error), torch.cos(error))
                 self.assertLess(wrapped.abs().max().item(), 3e-4)
+
+    def test_capturable_synthesis_matches_istft(self):
+        transform = AudioTransform(self.cfg)
+        torch.manual_seed(21)
+        for rate in (8000, 16000, 22050, 24000, 32000, 44100, 48000):
+            for batch, samples in ((1, rate), (3, rate + 17)):
+                audio = torch.randn(batch, samples) * 0.1
+                mag, phase = transform.encode(audio, rate)
+                # Exercise suppression, not just an STFT round trip.
+                mag[:, :, ::7] = -0.2
+                expected = transform.decode(mag, phase, rate, samples)
+                actual = transform.decode_capturable(mag, phase, rate, samples)
+                torch.testing.assert_close(actual, expected, atol=1e-7, rtol=1e-5)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,8 @@ def main():
     p.add_argument("--warmup", type=int, default=8)
     p.add_argument("--precision", choices=["fp32", "fp16", "bf16"], required=True)
     p.add_argument("--backend", choices=["torch", "hybrid"], required=True)
+    p.add_argument("--graph-scope", choices=["none", "core", "audio"], default="none",
+                   help="Expected server graph mode; retain matching server initialization logs")
     p.add_argument("--output", required=True)
     args = p.parse_args()
     if min(args.concurrency, args.repeat, args.warmup, args.request_repeats) < 1:
@@ -73,6 +75,7 @@ def main():
                             "request_index": request_index,
                             "output_float32_sha256": hashlib.sha256(output.tobytes()).hexdigest(),
                             "output": name, "backend": args.backend, "precision": args.precision,
+                            "cuda_graph": args.graph_scope != "none", "graph_scope": args.graph_scope,
                             "concurrency": args.concurrency})
         latency = [s * 1000 for s, _ in results]
         total_audio = sum(r["duration"] for r in work)

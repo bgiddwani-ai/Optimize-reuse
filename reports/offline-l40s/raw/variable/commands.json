@@ -1,0 +1,148 @@
+[
+  {
+    "name": "reference",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "reuse_accel.offline",
+      "--manifest",
+      "data/variable16k/manifest.jsonl",
+      "--precision",
+      "fp32",
+      "--graph",
+      "none",
+      "--warmup",
+      "0",
+      "--trials",
+      "1",
+      "--batch-size",
+      "1",
+      "--export-wav",
+      "--output",
+      "artifacts/variable-l40s/reference"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "bf16-eager",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "reuse_accel.offline",
+      "--manifest",
+      "data/variable16k/manifest.jsonl",
+      "--precision",
+      "bf16",
+      "--graph",
+      "none",
+      "--warmup",
+      "0",
+      "--trials",
+      "1",
+      "--batch-size",
+      "1",
+      "--export-wav",
+      "--output",
+      "artifacts/variable-l40s/bf16-eager"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "bf16-eager-quality",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "reuse_accel.quality",
+      "--reference",
+      "artifacts/variable-l40s/reference",
+      "--candidate",
+      "artifacts/variable-l40s/bf16-eager",
+      "--perceptual",
+      "--output",
+      "artifacts/variable-l40s/bf16-eager-quality.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "bf16-fused-eager",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "reuse_accel.offline",
+      "--manifest",
+      "data/variable16k/manifest.jsonl",
+      "--precision",
+      "bf16",
+      "--graph",
+      "none",
+      "--warmup",
+      "0",
+      "--trials",
+      "1",
+      "--batch-size",
+      "1",
+      "--export-wav",
+      "--output",
+      "artifacts/variable-l40s/bf16-fused-eager",
+      "--fused-bidirectional"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "bf16-fused-eager-quality",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "reuse_accel.quality",
+      "--reference",
+      "artifacts/variable-l40s/reference",
+      "--candidate",
+      "artifacts/variable-l40s/bf16-fused-eager",
+      "--perceptual",
+      "--output",
+      "artifacts/variable-l40s/bf16-fused-eager-quality.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "bf16-fused-audio",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "reuse_accel.offline",
+      "--manifest",
+      "data/variable16k/manifest.jsonl",
+      "--precision",
+      "bf16",
+      "--graph",
+      "audio",
+      "--warmup",
+      "1",
+      "--trials",
+      "1",
+      "--batch-size",
+      "1",
+      "--export-wav",
+      "--output",
+      "artifacts/variable-l40s/bf16-fused-audio",
+      "--fused-bidirectional"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "bf16-fused-audio-quality",
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "reuse_accel.quality",
+      "--reference",
+      "artifacts/variable-l40s/reference",
+      "--candidate",
+      "artifacts/variable-l40s/bf16-fused-audio",
+      "--perceptual",
+      "--output",
+      "artifacts/variable-l40s/bf16-fused-audio-quality.json"
+    ],
+    "returncode": 0
+  }
+]
