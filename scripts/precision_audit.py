@@ -6,8 +6,8 @@ from pathlib import Path
 
 
 p = argparse.ArgumentParser(__doc__)
-p.add_argument("--engines", default="artifacts/engines")
-p.add_argument("--output", default="reports/engine_precision.json")
+p.add_argument("--engines", default="artifacts/engines/bf16-offline")
+p.add_argument("--output", default="artifacts/engines/bf16-offline/precision.json")
 args = p.parse_args()
 root, result = Path(args.engines), {}
 for path in sorted(root.rglob("*.layers.json")):

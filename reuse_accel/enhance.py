@@ -15,7 +15,7 @@ def main():
     p.add_argument("--url", help="Triton HTTP address, e.g. localhost:8000")
     p.add_argument("--snapshot", default="artifacts/upstream")
     p.add_argument("--engines")
-    p.add_argument("--backend", choices=["torch", "hybrid"], default="hybrid")
+    p.add_argument("--backend", choices=["torch", "hybrid"], default="torch")
     p.add_argument("--precision", choices=["fp32", "bf16", "fp16"], default="bf16")
     args = p.parse_args()
     audio, rate = read_audio(args.input)
@@ -32,10 +32,7 @@ def main():
     else:
         import torch
         from .runtime import Enhancer
-        selected = Path("artifacts/selected-variant.txt")
-        variant = selected.read_text().strip() if selected.exists() else args.precision
-        engines = args.engines or str(Path("artifacts/engines") / variant)
-        model = Enhancer(args.snapshot, args.backend, args.precision, engines)
+        model = Enhancer(args.snapshot, args.backend, args.precision, args.engines)
         enhanced = model(torch.from_numpy(x).cuda(), rate).cpu().numpy()
     if enhanced.shape != x.shape or not np.isfinite(enhanced).all():
         raise RuntimeError("Nonfinite or length-mismatched enhanced audio")

@@ -1,0 +1,26 @@
+{
+  "direction": "performant minus strict FP32 base",
+  "gates": {
+    "minimum_output_snr_db": 20,
+    "minimum_delta_pesq": -0.05,
+    "minimum_delta_stoi": -0.01
+  },
+  "fixed": {
+    "clips": 24,
+    "mean_delta_pesq": 0.0002257277568181356,
+    "mean_delta_stoi": 3.20862270882886e-06,
+    "mean_delta_si_sdr_db": 0.0007813194567195906,
+    "minimum_output_snr_db": 43.47079862055047,
+    "worst_delta_pesq": -0.008689641952514648,
+    "worst_delta_stoi": -0.0001296590877264414
+  },
+  "variable": {
+    "clips": 24,
+    "mean_delta_pesq": 0.0012736270825068157,
+    "mean_delta_stoi": -9.938874406187348e-06,
+    "mean_delta_si_sdr_db": 0.0030532052777532868,
+    "minimum_output_snr_db": 44.977949040229326,
+    "worst_delta_pesq": -0.0018677711486816406,
+    "worst_delta_stoi": -0.00018341963104173686
+  }
+}

@@ -1,50 +1,88 @@
-# RE-USE offline qualification on NVIDIA L40S — 2026-12-11
+# RE-USE on NVIDIA L40S: base versus performant
 
-Use native BF16 eager inference for varied-length offline clips. Graph capture is useful for large buckets of repeated exact shapes; it is a poor default when shapes rarely repeat. TensorRT CNN offload did not beat the native BF16 candidates in this experiment.
+Measured on one L40S 48 GB GPU at a 350 W power limit. Pinned model revision:
+`31f82f2efad1095034492f236e8dac9239ba713b`. The [environment](environment.json)
+records the software and hardware. The container pins PyTorch 25.03, TensorRT
+10.9 and Triton Server 25.03. Only 16 kHz mono clips are benchmarked here.
 
-## Repeated exact-shape throughput
+## Varied-length offline job
 
-The table reports the highest measured median among quality-passing BF16 candidates. All comparisons use this L40S, the same inputs and three trials. The eager comparator is the best measured BF16 batch setting, including the autotuning controls. FP32 uses batch one with TF32 disabled.
+Use BF16 eager for short jobs with mostly unique lengths. Both paths use batch
+one, zero warmup, one pass and FLOAT WAV exports. The same 24 distinct lengths
+span 1–10 seconds and total 132.004 audio seconds.
 
-| Clip | Fastest tested BF16 configuration | Batch | RTFx | vs best eager BF16 | vs FP32 B1 |
-|---:|---|---:|---:|---:|---:|
-| 1 s | torch-bf16-audio-fused-tuned-b2 | 2 | 33.092 | 1.040x | 1.276x |
-| 5 s | torch-bf16-audio-tuned-b1 | 1 | 46.988 | 1.046x | 1.522x |
-| 10 s | torch-bf16-audio-tuned-b1 | 1 | 46.447 | 1.030x | 1.575x |
-
-The one-second fused-join peak is only about 0.5% above the simpler tuned audio graph (32.916 RTFx). Fusion regressed longer cases and is optional. The combined fixed-shape gain over the best eager BF16 controls is about 3–5%; comparing only with eager batch one would overstate its offline benefit. Full-audio graphs alone improve one-second batch-one throughput from 21.896 RTFx to 31.327 RTFx; the measured JSON contains unrounded values.
-
-![Measured batch curves](performance.png)
-
-Steady-state timing includes pinned H2D, STFT, the model, artifact suppression, synthesis, pinned D2H, host scheduling and the final synchronization. It excludes file IO, model loading, pinning, warmup, capture, validation and output export. Each duration uses eight unique paired clips repeated four times for 32 load clips per trial. Repetition does not expand the quality set. Batch sizes are actual executed sizes, not requested labels on smaller tails.
-
-## Distinct-length jobs
-
-This separate test uses 24 distinct sample counts spanning 1–10 seconds (132.004 seconds of audio). Each input is processed once. Timers start after Python imports and include model setup, input validation/IO, pinning, inference, any warmup/capture, and FLOAT WAV/NumPy exports. Interpreter/import startup and the last metadata write are outside this timer. This is one measured job per mode on cached local input files, not a three-trial steady-state throughput claim.
-
-| Job | Seconds | RTFx | Graph captures |
+| Path | Job seconds | Job RTFx | Speedup |
 |---|---:|---:|---:|
-| bf16-eager | 6.351 | 20.786 | 0 |
-| bf16-fused-audio | 23.469 | 5.625 | 24 |
-| bf16-fused-eager | 10.943 | 12.063 | 0 |
-| reference | 7.958 | 16.587 | 0 |
+| Base | 7.958 | 16.59 | 1.000x |
+| Performant | 6.351 | 20.79 | 1.253x |
 
-![Measured distinct-length job throughput](variable_jobs.png)
+![Varied-length job comparison](variable_jobs.png)
 
-Eager BF16 is the useful default here. Forced audio graphs capture all 24 shapes and take much longer. Fusion also incurs kernel setup and offers no useful job-level improvement in this check. The supplied production invocation uses `--graph none --warmup 0 --trials 1` to avoid three warmup forwards for every unique shape.
+Timing starts after Python imports and includes model setup, input validation,
+file IO, pinning, inference and exports. Final metadata writing and interpreter
+startup are excluded. This is one measured job per path; no repeated-job variance
+is claimed. It is a separate timing scope from the table below.
 
-## Quality and evidence
+## Repeated exact-length buckets
 
-The audit covers 52 reported configurations, 12,192 measured clip responses, 7,815 measured batch/HTTP calls, 928 passing paired configuration/clip quality checks, and 976 verified saved waveform hashes. Two batch-32 graph configurations retain qualified one-/five-second buckets and reject ten seconds with CUDA OOM. A batch-32 TensorRT build exceeded the 4 GiB workspace cap; the final profile supports batches one/two at 16 kHz for 1–10 seconds. These rejections remain in the raw logs and command histories.
+| Clip | Base FP32 RTFx | Performant BF16 RTFx | Speedup | Performant batch |
+|---:|---:|---:|---:|---:|
+| 1 s | 25.94 | 33.09 | 1.276x | 2 |
+| 5 s | 30.87 | 46.99 | 1.522x | 1 |
+| 10 s | 29.48 | 46.45 | 1.575x | 1 |
 
-The immutable model snapshot has 21 verified file hashes; both L40S engine hashes match their build metadata. The separate Triton join math check passes bitwise for 24 dtype/shape/layout cases. All model comparisons retain FP32 normalization/audio transforms and use signed candidate-minus-eager-FP32 metrics. Gates are output SNR ≥20 dB, STOI delta ≥−0.01 and PESQ delta ≥−0.05. SI-SDR is reported separately. Selection-specific signed deltas and worst cases are in `selection.json`.
+![Fixed-length comparison](performance.png)
 
-The fixed quality set contains four held-out LibriSpeech speakers, two AWGN levels, and three durations at 16 kHz: 24 inputs. The varied-length set crops the existing eight ten-second pairs and does not add independent speakers/noise conditions. This is an English synthetic-noise conversion check, not broad production-quality certification.
+Medians of three trials. Each duration has eight unique clips repeated four times
+per trial to measure load throughput. RTFx is total input audio seconds divided
+by wall seconds; higher is faster. Timing includes pinned H2D, complete
+enhancement, pinned D2H, host scheduling and final synchronization. Model loading,
+file IO, warmup, capture and exports are excluded.
 
-## Bottleneck and runtime
+Base uses strict FP32 eager, batch one and TF32 disabled. Performant uses BF16,
+FP32 STFT/normalization/synthesis, full-audio CUDA graphs and cuDNN autotuning.
+One-second buckets use batch two and the fused bidirectional Triton join;
+five/ten-second buckets use batch one without that join. The speedup combines
+precision, batching, autotuning, fusion and capture changes; it does not isolate
+CUDA graphs. Capture/setup costs must be amortized by repeated exact shapes.
 
-The one-second full-audio graph profile attributes about 69% of CUDA kernel time to native Mamba selective scan and causal convolution. Those kernels remain outside the TensorRT CNN subgraphs. The custom Triton join fuses residual additions, backward reversal and concatenation; it does not replace the scans. Detailed kernel names and shares are in `kernel_breakdown.json`; profiler timings are diagnostic, not benchmark timings.
+Exact sample counts are grouped without padding or chunking. Padding changes
+InstanceNorm statistics. A single active graph bounds cache memory; each new
+shape requires warmup and capture. These fixed-length rates do not describe
+arbitrary varied-length jobs.
 
-Runtime: one NVIDIA L40S (46,068 MiB reported by nvidia-smi), 350 W power cap, eight CPU cores, PyTorch 25.03 / CUDA 12.8, TensorRT 10.9.0.34, Triton Server 25.03, mamba-ssm 2.2.5 and causal-conv1d 1.5.2. Kernel driver 565.57.01 uses the container's CUDA forward-compatibility driver 570.124.06. TF32 is disabled throughout; cuDNN autotuning is enabled only for explicitly named tuned cases. No concurrent GPU workload was present during measurements.
+## Signed quality deltas
 
-See [reproduction instructions](../../docs/OFFLINE.md), [HTTP results](SERVING.md), [full performance CSV](performance.csv), [acceptance audit](acceptance.json), and [actual TensorRT precision](engine_precision.json). Raw metadata, requests, quality rows, logs, source hashes and telemetry are included under `raw/`. Large output arrays, engine binaries and full Chrome traces remain in the checksummed runtime archive under `artifacts/`.
+Deltas are performant minus base, paired on identical input and clean-reference
+hashes. Fixed policy: 24 unique paired clips. Varied job:
+24 crops from the same eight ten-second source pairs;
+these do not add independent speakers or noise conditions.
+
+| Workload | Mean PESQ delta | Mean STOI delta | Minimum output SNR dB |
+|---|---:|---:|---:|
+| Fixed policy | +0.000226 | +0.00000321 | 43.47 |
+| Varied job | +0.001274 | -0.00000994 | 44.98 |
+
+Every selected pair passes output SNR ≥20 dB, PESQ delta ≥−0.05 and STOI delta
+≥−0.01. SI-SDR deltas and worst-case values are in [quality.json](quality.json).
+The fixture uses four LibriSpeech test-clean speakers with seeded AWGN at 0/10 dB;
+results do not establish multilingual or real-noise quality.
+
+## Evidence and reproduction
+
+[Reproduction steps](../../docs/OFFLINE.md) run only base and performant paths.
+[Triton HTTP comparison](SERVING.md) uses the same two labels with its recorded
+serving settings. [CSV](performance.csv), [summary](summary.json),
+[raw records](raw), [source hashes](measured_source_sha256.json) and
+[acceptance audit](acceptance.json) accompany the plots.
+
+The selected scope contains 2,160 measured clip responses,
+112 paired quality checks and
+160 verified saved waveform hashes.
+The two fixed-policy processes originally measured all three durations; their
+raw files remain byte-for-byte intact, while tables and the audit select only
+the policy's assigned durations. Other tested settings are excluded.
+Large audio arrays, downloaded data and weights remain in ignored local artifacts.
+`SHA256SUMS` verifies the published metadata; the waveform audit additionally
+requires the saved arrays and inputs. No GPU measurements were rerun when
+simplifying this report.

@@ -11,6 +11,9 @@ from reuse_accel.dataset import read_audio, read_manifest
 
 
 def main():
+    out = Path("artifacts/variable-l40s")
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit("Choose a fresh artifact directory; previous job evidence exists")
     root = Path("data/variable16k")
     root.mkdir(parents=True, exist_ok=True)
     sources = [r for r in read_manifest("data/eval/manifest.jsonl")
@@ -32,7 +35,6 @@ def main():
         "scope": "24 distinct lengths cropped from the eight existing 16 kHz/10 s paired inputs",
         "independence": "reuses original speakers/noise conditions; no claim of 24 independent sources",
         "temporal_padding": False, "source_manifest": "data/eval/manifest.jsonl"}, indent=2) + "\n")
-    out = Path("artifacts/variable-l40s")
     out.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "PYTHONPATH": str(Path.cwd())}
     history = []
@@ -46,16 +48,10 @@ def main():
         if result.returncode:
             raise SystemExit(result.returncode)
 
-    for name, precision, graph, warmup, fused in (
-            ("reference", "fp32", "none", 0, False),
-            ("bf16-eager", "bf16", "none", 0, False),
-            ("bf16-fused-eager", "bf16", "none", 0, True),
-            ("bf16-fused-audio", "bf16", "audio", 1, True)):
+    for name, precision in (("reference", "fp32"), ("bf16-eager", "bf16")):
         cmd = [sys.executable, "-m", "reuse_accel.offline", "--manifest", str(manifest),
-               "--precision", precision, "--graph", graph, "--warmup", str(warmup),
+               "--precision", precision, "--graph", "none", "--warmup", "0",
                "--trials", "1", "--batch-size", "1", "--export-wav", "--output", str(out / name)]
-        if fused:
-            cmd += ["--fused-bidirectional"]
         run(name, cmd)
         if name != "reference":
             run(name + "-quality", [sys.executable, "-m", "reuse_accel.quality", "--reference", str(out / "reference"),

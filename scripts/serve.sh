@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export REUSE_BACKEND=${REUSE_BACKEND:-torch}
+export REUSE_ENGINES=${REUSE_ENGINES:-/workspace/artifacts/engines/bf16-offline}
 repository=/workspace/triton
 case ${REUSE_MAX_BATCH:-8} in
   8) ;;

@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Same-GPU HTTP controls for the offline graph candidates; no external endpoint required.
+# FP32 base versus BF16 audio-graph performant HTTP inference.
 set -euo pipefail
 results=${1:-artifacts/serving-l40s}
 reference=${2:-artifacts/offline-l40s/reference}
 mkdir -p "$results"
-export REUSE_ENGINES=${REUSE_ENGINES:-/workspace/artifacts/engines/bf16-offline}
+if [[ -n $(find "$results" -mindepth 1 -print -quit) ]]; then
+  echo 'Choose an empty serving output directory to preserve evidence' >&2
+  exit 2
+fi
 export REUSE_MAX_BATCH=1
 server_pid=
 trap 'if [[ -n "$server_pid" ]]; then kill -INT "$server_pid" 2>/dev/null || true; wait "$server_pid" || true; fi' EXIT
@@ -23,13 +26,11 @@ for duration in (1,5):
     keys=('id','noisy','clean','sample_rate','source','snr_db','degradation','language','source_license')
     (out/f'manifest-d{duration}.jsonl').write_text(''.join(json.dumps({k:r[k] for k in keys if k in r})+'\n' for r in unique.values()))
 PY
-for mode in fp32 bf16 bf16-audio hybrid-audio; do
+for mode in fp32 bf16-audio; do
   export REUSE_BACKEND=torch REUSE_PRECISION=bf16 REUSE_CUDA_GRAPH=0 REUSE_GRAPH_SCOPE=audio
   case "$mode" in
     fp32) export REUSE_PRECISION=fp32 ;;
-    bf16) ;;
     bf16-audio) export REUSE_CUDA_GRAPH=1 ;;
-    hybrid-audio) export REUSE_BACKEND=hybrid REUSE_CUDA_GRAPH=1 ;;
   esac
   bash scripts/serve.sh > "$results/server-$mode.log" 2>&1 &
   server_pid=$!
